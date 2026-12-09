@@ -7,24 +7,24 @@
 
 This example demonstrates the runtime model described in:
 
-→ ../architecture/CrypSA_Runtime_Model.md
+→ architecture/CrypSA_Runtime_Model.md
 
 This example also uses concepts from:
 
-→ ../architecture/CrypSA_In_5_Minutes.md  
-→ ../architecture/CrypSA_Terminology_Primer.md  
+→ CrypSA_In_5_Minutes.md  
+→ CrypSA_Terminology_Primer.md  
 
 For formal responsibility boundaries, see:
 
-→ ../architecture/CrypSA_Boundary_Definitions.md
+→ architecture/CrypSA_Boundary_Definitions.md
 
 For a minimal executable version of this example, see:
 
-→ ../implementation/CrypSA_Minimal_Runtime_Walkthrough.md
+→ implementation/CrypSA_Minimal_Runtime_Walkthrough.md
 
 For how this example translates to infrastructure design, see:
 
-→ ../architecture/CrypSA_Infrastructure_Implications.md
+→ architecture/CrypSA_Infrastructure_Implications.md
 
 You should be familiar with:
 
@@ -57,7 +57,7 @@ This walkthrough demonstrates the runtime model in action:
 * and is reconciled by observers  
 
 👉 For the full runtime flow, see:  
-→ ../architecture/CrypSA_Runtime_Model.md
+→ architecture/CrypSA_Runtime_Model.md
 
 ---
 
@@ -72,12 +72,13 @@ C --> D[Submit to Validator]
 
 D --> E[Validation]
 
-E -->|Accepted| F[Canonical Event History]
+E -->|Eligible| T[Atomic Acceptance]
+T -->|Committed| F[Canonical Event History]
 E -->|Rejected| G[Rejection Result]
 
 F --> H[Replay]
 H --> I[Derived Canonical State]
-I --> J[Distribution]
+F --> J[Canonical Event Distribution]
 
 J --> K[Observer Reconciliation]
 G --> K
@@ -85,7 +86,7 @@ G --> K
 
 > This diagram illustrates the runtime model.
 > For the authoritative conceptual flow, see:
-> → ../architecture/CrypSA_Runtime_Model.md
+> → architecture/CrypSA_Runtime_Model.md
 
 ---
 
@@ -130,19 +131,18 @@ At this point:
 The observer creates a **candidate event** (not yet canonical):
 
 ```text
+schema_version = illustrative_v1
+universe_id = universe_A
 event_type = place_structure
 actor_id = player_A
 target_ids = [tile_42]
 
 payload = {
   structure_type: mining_station,
-  cost: 50
+  proposed_object_id: station_001
 }
 
-precondition_refs = {
-  tile_42_empty: true,
-  player_resources_sufficient: true
-}
+precondition_refs = []
 
 event_id = evt_001
 ```
@@ -171,19 +171,27 @@ The event crosses the **invariant boundary**.
 The validator evaluates the candidate event through validation.
 
 👉 For how validation fits into the full runtime model, see:
-→ ../architecture/CrypSA_Runtime_Model.md
+→ architecture/CrypSA_Runtime_Model.md
 
 ---
 
 # Phase 5 — Validation Outcome (Accepted)
 
-The validator accepts the event.
+The validator independently checks identity, authorization, occupancy and the rule-defined cost of 50, then resolves consequences and atomically commits the event, sequence and terminal outcome.
 
 If accepted, an event becomes canonical and is appended to canonical event history.
 
-Canonical metadata is assigned:
+Illustrative resolved record (not a finalized wire schema):
 
 ```text
+schema_version = illustrative_v1
+event_version = illustrative_v1
+universe_id = universe_A
+source_event_id = evt_001
+event_type = structure.placed
+actor_id = player_A
+target_ids = [tile_42, station_001, player_A]
+payload = { object_id: station_001, genome: mining_station_v1, owner: player_A, tile: tile_42, resource_debit: 50 }
 canonical_event_id = canon_1203
 canonical_sequence = 1203
 accepted_at = timestamp
@@ -259,7 +267,7 @@ Two players attempt to place on tile_42.
 ## Validator Behavior
 
 * evaluates both candidate events
-* accepts the first valid event
+* commits the first eligible event in canonical order
 * the second event does not become canonical and does not enter canonical event history
 
 ---
@@ -268,7 +276,7 @@ Two players attempt to place on tile_42.
 
 ```text
 result = rejected
-reason = precondition_failed
+reason = invariant_violation
 ```
 
 ---
