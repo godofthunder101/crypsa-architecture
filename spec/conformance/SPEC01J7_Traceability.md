@@ -45,23 +45,23 @@ Candidate verification register; no tests executed. Source proposals B–H at f4
 | Invariant | Groups |
 |---|---|
 | 1 | C08 |
-| 2 | C01 |
+| 2 | C01,C07,C21 |
 | 3 | C07,C08 |
 | 4 | C07 |
 | 5 | C07 |
 | 6 | C08 |
 | 7 | C06 |
 | 8 | C07 |
-| 9 | C04 |
-| 10 | C09,C10 |
+| 9 | C04,C13,C19 |
+| 10 | C09,C10,C11,C29 |
 | 11 | C10 |
 | 12 | C10 |
 | 13 | C24,C25 |
 | 14 | C24 |
-| 15 | C14,C15 |
+| 15 | C14,C15,C18,C34 (partition extension) |
 | 16 | C21 |
 | 17 | C21 |
-| 18 | C22 |
+| 18 | C19,C21,C22 |
 | 19 | C23 |
 | 20 | C08 |
 
@@ -70,3 +70,26 @@ DEV01: 4x4 grid, explicit bootstrap, two actors, sequential claim and occupied r
 
 ## Evidence contract
 Record group and original scenario IDs, exact requirement and pinned spec/implementation revisions, fixture identity/hash, environment, expected and actual results, pass/fail/blocked/not run, limitations and evidence paths. Independent expected results; preserve failures. No full profile claim until mandatory coverage passes. No maturity promotion based on documentation alone. Exact fixtures and machine-readable contracts SPEC02. All 100 source IDs mapped once to 35 groups; 20 original invariants mapped. Grouping does not prove semantic completeness or execution.
+
+## J8B.6A — Mapping refinements
+
+Invariant 2 requires timestamp independence and contiguous validator sequence in DEV01, plus reverse delivery and duplicate/gap handling in DEV04. Invariant 9 requires sequential, concurrent and durable retry evidence. Invariant 10 includes missing/conflicting records and historical dependencies. Invariant 15 includes stale projection prevention and cross-partition constraints if that extension is implemented. Invariant 18 includes pending outcome resolution and independent outcome/event delivery. These are additional group references, not new source scenario IDs or executed tests.
+
+### Approved decision coverage index (initial review)
+
+| Decision | Relevant groups | Additional acceptance detail to specify |
+|---|---|---|
+| D01 authority and terminology | C08,C09,C10 | Static precedence and maturity review; operational state distinction |
+| D02 event contracts | C01–C05,C15 | Complete field/type fixtures and resolved multi-effect record |
+| D03 validation | C02–C07,C15,C17,C35 | Error taxonomy, trusted evidence and rejection disclosure |
+| D04 sequence and atomicity | C07,C13–C15,C17–C20 | First sequence, rollback and complete dependency checks |
+| D05 outcome binding and recovery | C04,C13,C17–C20,C22 | Retention, principal isolation, uncertain commit resolution |
+| D06 identity | C26,C27 | Lifetime uniqueness from first identity use |
+| D07 genesis and genomes | C09,C28,C29,C33 | Bootstrap closure and static definition checks from first use |
+| D08 replay | C10–C12,C29–C31 | Historical semantics and checked arithmetic |
+| D09 snapshots | C24,C25,C34 | Derivation correctness separate from digest and membership |
+| D10 portability | C31,C32 | Exclusive authority handover and clone identity boundaries |
+| D11 observers and transport | C16,C21–C23 | Trusted evidence, lens confidentiality and optional simulation |
+| D12 staged evidence | All applicable groups | DEV06 semantic parity fixtures and independent evidence review |
+
+This index is provisional coverage navigation, not a proof of complete requirements coverage. Additional acceptance details require explicit fixtures or static review criteria in subsequent J8B.6 passes. No new normative contract or stage promotion is introduced.
