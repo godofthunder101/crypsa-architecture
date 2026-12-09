@@ -34,3 +34,22 @@ Snapshots are non-authoritative checkpoints bound to universe and history prefix
 
 ## Tradeoffs
 Serialization, ledger retention, history storage and reconciliation impose costs. Throughput, bandwidth and scalability advantages require measurement, not assumption.
+
+## Explanatory consistency examples (non-normative)
+
+Canonical consistency concerns agreement on accepted records; replay consistency concerns equivalent projections at the same boundary. Neither implies synchronized presentation or immediate delivery.
+
+Two actors claiming the same exclusive tile cannot both establish ownership. Two independent placements in one region may both succeed if all dependencies and invariants permit. Transfers between regions may share a resource balance even when their destination objects differ. Region membership alone therefore cannot determine the conflict scope.
+
+Partitioning by object, region or zone may help organize computation, but cross-scope operations still require atomic enforcement of all relevant constraints. Coordination protocols are future implementation options, not permission for temporary canonical invariant violations. A compensating event is a new accepted consequence, not a rewrite or excuse for invalid acceptance.
+
+An observer receiving sequence 12 before 11 must recover the missing prefix before applying 12. Local prediction may continue subject to product policy; dependent predictions are reassessed after rejection. A permanently disconnected observer is not guaranteed convergence.
+
+| Action | Consistency concern |
+| --- | --- |
+| Camera or UI change | Local experience |
+| Predicted purchase | Provisional feedback and reconciliation |
+| Accepted resource transfer | Atomic canonical effects |
+| Duplicate network delivery | No duplicate application |
+
+Potential benefits include flexible observers and inspectable history; costs include coordination, validation, recovery and reconciliation. Reduced synchronization overhead and scalable partitioning require measurement. See [Runtime Model](../architecture/CrypSA_Runtime_Model.md) and [Replay Model](CrypSA_Replay_Model.md).
