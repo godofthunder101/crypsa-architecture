@@ -1,6 +1,8 @@
 > ⚠️ This repository defines an architecture model.  
 > If you are reviewing it, please read REVIEWER_GUIDE.md first.
 
+**Candidate review:** [Approved contract amendments](spec/CrypSA_Contract_Amendments_v0.1.md) govern this branch. Older introductory and implementation documents may still require alignment. Not released.
+
 # CrypSA — Cryptid Server Architecture
 
 CrypSA is an architecture for systems where:
@@ -12,7 +14,7 @@ Instead of trying to keep state in sync across systems, CrypSA defines a model w
 * events are proposed  
 * a validator determines what becomes canonical  
 * canonical event history becomes the source of truth  
-* all state is reconstructed through deterministic replay  
+* derived canonical state is reconstructed through deterministic replay using immutable genesis, history and historical dependencies  
 
 This enables systems that are:
 
@@ -44,7 +46,7 @@ This shifts the problem from:
 state consistency  
 → event validation + replay  
 
-and removes an entire class of synchronization issues.
+and changes the consistency problem; comparative advantages require verification.
 
 ---
 
@@ -204,7 +206,8 @@ C --> D[Submit to Validator]
 
 D --> E[Validation Pipeline]
 
-E -->|Accepted| F[Canonical Event History]
+E -->|Eligible| T[Atomic Acceptance]
+T -->|Committed| F[Canonical Event History]
 E -->|Rejected| G[Rejection Result]
 
 F --> H[Replay]
