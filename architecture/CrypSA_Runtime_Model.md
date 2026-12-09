@@ -26,9 +26,9 @@ flowchart TD
     D --> E["Validate consistent context"]
     E -->|Eligible| F["Atomic acceptance"]
     E -->|Definitive rejection| R["Record rejection outcome"]
-    E -->|Operational failure| U["Resolve uncertainty"]
+    E -->|Operational failure| U["Operational failure handling"]
     F --> G["Committed canonical history"]
-    F --> O["Acceptance outcome"]
+    F --> O["Submission outcome"]
     R --> O
     G --> H["Ordered replay and gap recovery"]
     H --> I["Derived canonical projection"]
@@ -36,7 +36,7 @@ flowchart TD
     I --> J
 ```
 
-Retry lookup can return an existing terminal outcome without a new validation or commit. Commit failures can also require uncertainty resolution. The outcome and event streams may arrive independently; the diagram does not impose their delivery order.
+Retry lookup can return an existing terminal outcome without a new validation or commit. Operational failures are distinct from definitive rejection. Uncertain commits require resolution before reprocessing. The outcome and event streams may arrive independently; the diagram does not impose their delivery order.
 
 ## Validator responsibilities
 
