@@ -25,7 +25,7 @@ It is a reflection on what worked.
 
 ## Summary
 
-The teaching prototype confirmed that several core CrypSA design decisions are not just conceptual — they are practical and necessary for maintaining a clean, understandable system.
+The historical teaching experience suggests that several design patterns are useful for a clean, understandable system; it does not establish necessity or current conformance.
 
 ---
 
@@ -68,7 +68,7 @@ This separation allowed:
 
 It also made it clear that:
 
-> truth is recorded as canonical event history, and derived canonical state is reconstructed from it
+> canonical history records evolution within genesis and historical semantics; derived canonical state is reconstructed using those dependencies
 
 The prototype also reinforced that ordered event application is essential for reliable replay.
 
@@ -201,4 +201,8 @@ This will test whether the same architectural principles hold under:
 
 ## One Sentence Summary
 
-The teaching prototype confirms that CrypSA’s architectural boundaries are practical and effective in a local system, but does not yet prove behavior under real runtime conditions.
+The teaching prototype illustrates architectural boundaries locally; their effectiveness under amended runtime contracts remains to be tested.
+
+## Candidate evidence boundary
+
+See [approved amendments](../spec/CrypSA_Contract_Amendments_v0.1.md) and [conformance traceability](../spec/conformance/SPEC01J7_Traceability.md). The teaching code is preserved, not the reference runtime. Earlier static research identified shallow nested immutability, permissive payload handling, simplified identity and persistence, and missing durable atomic acceptance evidence. These are static findings, not newly executed failures. Preserve useful fixture-driven scenarios, explicit intent boundaries, headless tests and read-only adapters; independently verify their successors. No runtime conformance, performance advantage or maturity promotion follows from documentation checks. DEV01 starts with a separate volatile headless grid runtime; durability and networking follow in DEV03 and DEV04.
