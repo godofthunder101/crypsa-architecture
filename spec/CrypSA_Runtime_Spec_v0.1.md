@@ -19,3 +19,50 @@ Apply records in sequence, deduplicate, recover gaps and correlate submission ou
 
 ## Profiles and non-goals
 DEV01 volatile core; DEV02 conflicts/prediction; DEV03 durability; DEV04 transport; DEV05 snapshots; DEV06 semantic workshop; DEV07 expanded Mint; DEV08 independent replay. No full conformance claim until required contracts verified. Distributed authority, offline merge, dynamic genomes, scoped replay, arbitrary scripting and trustless verification deferred. Performance and domain suitability are experimental questions; hybrid authoritative simulation permitted. Exact schemas and wire contracts deferred SPEC02.
+
+## Explanatory runtime guide (non-normative)
+
+The runtime contract covers intent submission, validation, atomic acceptance, canonical recording, distribution, reconstruction and reconciliation. It is intended to support technical review and staged implementation, not to specify a production network protocol.
+
+### Action classes and responsibilities
+
+Camera movement, cosmetic previews, animation and interface changes may remain local. Object creation, placement, destruction, ownership transfer, upgrades and resource consumption require acceptance when they establish canonical consequences. These examples are not a registered action vocabulary. Authorized internal sources also follow the acceptance contract.
+
+A read-only observer can reconstruct history without simulating or submitting actions. An interactive observer can additionally predict and reconcile. A validator can run in-process or remotely; servers can host transport or other infrastructure without being validators. Authoritative simulation may supply required domain evidence without controlling every observer's experience.
+
+### Illustrative runtime flow
+
+```mermaid
+flowchart TD
+    A["Candidate intent"] --> B["Bounded intake and authentication"]
+    B --> C["Envelope and submission binding"]
+    C --> D{"Existing bound outcome?"}
+    D -->|Yes| O["Return existing outcome"]
+    D -->|No| E["Consistent context and mandatory checks"]
+    E --> F{"Domain decision"}
+    F -->|Eligible| G["Resolve effects and check postconditions"]
+    G --> H["Atomic acceptance"]
+    F -->|Definitive rejection| I["Commit rejection outcome"]
+    G -->|Definitive rejection| I
+    H --> J["Committed canonical record"]
+    H --> K["Terminal acceptance outcome"]
+    I --> L["Terminal rejection outcome"]
+    J --> M["Ordered reconstruction"]
+    K --> N["Observer reconciliation"]
+    L --> N
+    M --> N
+```
+
+This diagram illustrates the normal domain paths, not exact rejection precedence or physical scheduling. Intake failures, binding denials and operational errors are separate paths. Uncertain commits require resolution before reprocessing. Terminal outcomes and accepted records can arrive independently. The governing validation and consistency specifications define the transaction boundary.
+
+### Persistence and reconstruction
+
+Canonical records, genesis and historical dependencies provide reconstruction inputs. Indexes, identity registries, materialized projections and verified snapshots can accelerate access. Operational outcome records require independent protection. Live incremental application must agree with full replay at the same boundary.
+
+For example, a proposed structure placement can resolve creation, occupancy and a resource debit in one accepted record. The observer may predict the placement immediately but must reconcile against the actual resolved effects. Rejection does not consume a sequence; timeout alone does not establish rejection.
+
+### Scope and applicability
+
+Persistent construction, crafting and auditable resource systems are useful experimental workloads. High-frequency combat and physics-heavy products may need authoritative simulation and tighter latency controls. No categorical suitability or performance advantage has been demonstrated. Advanced anti-cheat, distributed sharding, offline branch merging and cryptographic trust proofs remain outside the initial profile.
+
+See [Event flow](../diagrams/CrypSA_Event_Flow.md), [Runtime Model](../architecture/CrypSA_Runtime_Model.md) and [Invariant Boundary](../architecture/CrypSA_Invariant_Boundary.md).
