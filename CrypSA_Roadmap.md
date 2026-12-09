@@ -39,6 +39,10 @@ Success Criteria:
 
 ---
 
+## Candidate implementation sequence
+
+Following candidate review: SPEC02 formal contracts, DESIGN01 implementation design, DEV01 volatile core, DEV02 conflicts and prediction, DEV03 durable recovery, DEV04 transport, DEV05 snapshots, DEV06 semantic workshop, DEV07 expanded Mint, DEV08 independent replay. The phases below describe broader goals, not a competing execution order. No full-profile claim precedes mandatory conformance evidence.
+
 ## Phase 2 — Minimal Runtime Implementation
 
 (**CrypSA Minimal Validator v0.1**)
@@ -53,13 +57,13 @@ Focus:
 * implement replay system
 * implement derived canonical state (via replay)
 * support multiple observers
-* basic networking
+* basic networking after volatile core, conflict handling and durable recovery
 
 Success Criteria:
 
 * multiple observers can connect
 * events are validated and recorded
-* canonical event history drives all state
+* derived canonical state is reconstructed from genesis, history and historical dependencies
 * observers converge on shared canonical state
 * replay produces consistent results
 
@@ -91,7 +95,7 @@ Success Criteria:
 Focus:
 
 * branching timelines (experimental, non-core capability)
-* offline progression and later reconciliation
+* offline intent submission and later authoritative validation; independent offline universes remain separate
 * richer invariant systems
 * partial world reconstruction
 * event compression and optimization
@@ -134,7 +138,7 @@ Focus:
 
 Success Criteria:
 
-* system can scale across multiple validator instances
+* any multi-instance design preserves exclusive acceptance authority and demonstrates measured scalability
 * performance characteristics are understood
 
 ---
