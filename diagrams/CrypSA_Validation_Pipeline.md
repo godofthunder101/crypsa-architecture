@@ -20,15 +20,17 @@ For the authoritative conceptual flow of how validation fits into the system, se
 > This diagram illustrates the validation pipeline within the CrypSA runtime model.
 > It does not define validation rules beyond those specified in the specification.
 > For authoritative validation behavior, refer to:
-> → spec/CrypSA_Validation_Model.md
+> → ../spec/CrypSA_Validation_Model.md
 
 ```mermaid
 flowchart TD
 
-A["Candidate Event"] --> B["Schema Validation"]
+A["Candidate Event"] --> Q["Bounded Intake and Authentication"]
+Q --> B["Schema and Principal-Content Binding"]
+Q --> O["Intake or Operational Error"]
 
 B -->|Fail| R1["Reject: invalid_schema"]
-B -->|Pass| C["Identity Validation"]
+B -->|Pass| C["Identity and Authorization"]
 
 C -->|Fail| R2["Reject: invalid_identity"]
 C -->|Pass| D["Precondition Validation"]
@@ -40,9 +42,10 @@ E -->|Fail| R4["Reject: invariant_violation"]
 E -->|Pass| F["Rule Validation"]
 
 F -->|Fail| R5["Reject: rule_violation"]
-F -->|Pass| G["Accept and Assign canonical_sequence"]
-
-G --> H["Append to Canonical Event History"]
+F -->|Pass| G["Resolve Consequences and Check Postconditions"]
+G --> T["Atomic Commit: Event + Sequence + Outcome"]
+T -->|Committed| H["Canonical Event History"]
+T -->|Uncertain| U["Resolve Commit Before Retry"]
 H --> I["Canonical Events Available to Observers"]
 ````
 
@@ -54,9 +57,9 @@ H --> I["Canonical Events Available to Observers"]
 
 Validation proceeds in ordered stages.
 
-Each stage must pass before the next is evaluated.
+Logical checks must all succeed under consistent context; physical ordering and rejection precedence are not finalized.
 
-> Validation stops at the first failure and produces a rejection result.
+> Definitive rejection requires safe principal/content binding. Operational errors and uncertain commits are distinct.
 
 ---
 
@@ -124,7 +127,7 @@ Examples:
 
 If all stages pass:
 
-* the event is assigned `canonical_sequence`
+* the resolved event, contiguous sequence and terminal outcome are committed atomically
 * `canonical_sequence` defines the authoritative ordering of events
 * the event is appended to canonical event history
 
@@ -132,7 +135,7 @@ If all stages pass:
 
 ### Rejection
 
-If any stage fails:
+If a safely bound submission is definitively ineligible:
 
 * the event is rejected
 * canonical event history does not change
