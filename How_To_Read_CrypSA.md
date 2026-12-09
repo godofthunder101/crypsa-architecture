@@ -89,9 +89,9 @@ This gives you:
 
 If you want to build a system using CrypSA:
 
-1. implementation/CrypSA_Local_First_Development_Approach.md
-2. implementation/minimal_validator/
-3. spec/
+1. [Specification and candidate amendments](spec/README.md)
+2. [Local-first development](implementation/CrypSA_Local_First_Development_Approach.md)
+3. [Minimal validator guidance](implementation/minimal_validator/)
 
 This gives you:
 
@@ -102,7 +102,7 @@ This gives you:
 > The spec defines runtime behavior.
 > Your implementation must follow it.
 
-👉 Start with the minimal validator, then expand outward.
+Complete SPEC02 and implementation design before building the staged minimal validator.
 
 ---
 
@@ -266,7 +266,7 @@ They are not required patterns.
 
 If there is any ambiguity:
 
-👉 The spec is correct.
+Report contradictions; consult the approved candidate amendments and specification authority rules.
 
 ---
 
@@ -288,7 +288,7 @@ You are expected to:
 
 ## 5. Do not treat derived state as truth
 
-Derived canonical state is a projection of canonical event history.
+Derived canonical state is reconstructed from genesis, canonical history and historical dependencies.
 
 It must always be reconstructable via replay.
 
