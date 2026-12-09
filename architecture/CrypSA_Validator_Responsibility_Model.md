@@ -32,7 +32,7 @@ If there is any conflict:
 
 In CrypSA:
 
-> The validator does not simulate the world.  
+> The validator need not simulate the full world; trusted simulation evidence may be required.  
 > The validator defines what becomes canonical.
 
 Canonical event history is the source of truth.
@@ -70,9 +70,7 @@ The responsibilities of the validator do not change based on where it runs.
 
 ## Server (Deployment Term)
 
-A **server** is a deployment of a validator that runs remotely.
-
-Not all validators are servers, but all servers host a validator.
+A **server** is deployment infrastructure. It may host a validator or other services.
 
 ---
 
@@ -89,7 +87,7 @@ The validator operates strictly in the **truth layer**.
 
 It does not:
 
-* simulate gameplay  
+* own observer gameplay experience  
 * interpret meaning  
 * manage presentation  
 
@@ -103,14 +101,14 @@ For strict separation of these responsibilities, see:
 
 This is a conceptual model, not a strict execution definition.
 
-CrypSA replaces centralized simulation with **canonical event validation**.
+CrypSA separates canonical acceptance from observer experience; hybrid authoritative simulation is permitted.
 
 Instead of computing the entire world, the validator:
 
 1. receives candidate events  
 2. validates them  
-3. accepts or rejects them  
-4. if accepted, an event becomes canonical and is appended to canonical event history  
+3. resolves consequences under consistent context
+4. atomically commits event, sequence and terminal outcome, or records rejection without an event  
 
 This defines the minimal validator loop.
 
@@ -188,7 +186,9 @@ The validator’s persistent data consists of:
 * genome definitions  
 * canonical event history  
 * invariant-relevant state  
-* optional snapshots  
+* immutable genesis and historical semantics
+* operational submission outcome ledger (durable where required)
+* snapshots (required for complete initial profile)  
 
 The system is **event-first**, not state-first.
 
@@ -207,13 +207,13 @@ This flow operates within the runtime model described in:
 The minimal validator loop is:
 
 1. receive candidate event  
-2. parse into a candidate event structure  
-3. validate against canonical context  
-4. accept or reject  
-5. append event if accepted  
+2. authenticate and bind principal and semantic content
+3. validate consistent context and resolve consequences
+4. atomically commit acceptance or record rejection; operational failure is distinct
+5. update or rebuild derived projection  
 6. make canonical events available to observers  
 
-This is sufficient to maintain shared reality.
+Convergence additionally requires reachable trusted authority, eventual delivery and compatible complete reconstruction inputs.
 
 ---
 
@@ -281,14 +281,14 @@ At minimum, a CrypSA validator must:
 | Responsibility           | Observer | Validator    |
 | ------------------------ | -------- | ------------ |
 | Canonical reconstruction | Yes      | Not required |
-| Local simulation         | Yes      | Not required |
-| Translation (adapters)   | Yes      | Not required |
-| Interpretation (lenses)  | Yes      | Not required |
-| Event proposal           | Yes      | No           |
+| Local simulation         | Optional      | Not required |
+| Translation (adapters)   | Optional      | Not required |
+| Interpretation (lenses)  | Optional      | Not required |
+| Event proposal           | Optional      | No           |
 | Event validation         | No       | Yes          |
 | Invariant enforcement    | No       | Yes          |
 | Canonical recording      | No       | Yes          |
-| Rendering                | Yes      | No           |
+| Rendering                | Optional      | No           |
 | Truth authority          | No       | Yes          |
 
 ---
