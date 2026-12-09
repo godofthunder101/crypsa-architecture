@@ -18,3 +18,29 @@ Snapshots are immutable checkpoints; replacement creates a new checkpoint. Old s
 
 ## Verification scenarios
 Test every boundary of small histories, genesis sentinel, wrong universe, wrong prefix, corrupt state, incompatible schema, missing tail and fallback equivalence. Measure recovery cost separately from correctness. See [Replay Model](CrypSA_Replay_Model.md).
+
+## Explanatory checkpoint lifecycle (non-normative)
+
+A checkpoint can be generated periodically, after a configured number of accepted records, during low-load periods or on demand. Its contents must represent one consistent history boundary, not a mixture of projections from different sequences. Creation and publication mechanisms are implementation choices.
+
+For example, a verified full snapshot at sequence 100 can be used to reconstruct sequence 120 by applying records 101 through 120 in order. The result must equal reconstruction from genesis through 120. A valid state digest alone cannot prove that the checkpoint belongs to the intended history or was correctly derived.
+
+### Uses and recovery
+
+| Use | Illustrative behavior |
+| --- | --- |
+| Startup or late join | Verify a compatible checkpoint and apply its contiguous tail |
+| Restart | Restore a verified projection; recover operational outcomes independently |
+| Reconnect | Recover the required history boundary and resolve pending submissions |
+| Invalid checkpoint | Discard it and reconstruct from valid history and dependencies |
+| Missing tail | Recover missing records before advancing |
+
+A checkpoint does not restore authority, replace the outcome ledger or justify deleting accepted records. Snapshot replacement creates a new immutable checkpoint. Older checkpoints can be retired independently of required history.
+
+### Strategies and tradeoffs
+
+The complete initial profile requires full snapshots. Partial snapshots (such as a region or object group) and incremental snapshots (changes relative to an earlier checkpoint) remain future formats. Their eventual designs must preserve full-projection equivalence and account for dependency closure.
+
+More frequent checkpoints can shorten replay tails but increase creation, verification and storage work. Less frequent checkpoints may reduce checkpoint overhead while increasing recovery work. Compression and serialization choices affect size and processing cost. Local files, databases and remote storage are possible implementation choices; none is selected by this specification.
+
+Measure checkpoint creation latency, size, verification cost and reconstruction time at declared history sizes. Performance benefits are hypotheses until measured. See [Consistency Model](CrypSA_Consistency_Model.md) and [Portability Model](CrypSA_Portability_Model.md).
