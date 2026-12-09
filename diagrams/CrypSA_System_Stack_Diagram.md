@@ -59,8 +59,10 @@ C --> D
 D --> E
 E --> V
 V --> F
-F --> G
+F --> T["Atomic Acceptance"]
+T --> G
 G --> H
+P["Genesis and Historical Semantics"] --> H
 H --> D
 ````
 
@@ -176,12 +178,12 @@ This diagram directly reflects:
 
 ## Why This Matters
 
-This layered separation enables:
+These logical responsibilities may support the following goals; dedicated adapter, lens and simulation components are optional:
 
 * responsive local simulation
 * consistent shared reality
 * modular system design
-* scalable architecture
+* scalability (unverified)
 
 Because each layer has a clear responsibility, systems can evolve without collapsing boundaries.
 
