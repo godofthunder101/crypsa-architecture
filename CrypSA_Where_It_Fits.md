@@ -6,7 +6,7 @@ This document explains when CrypSA should and should not be used.
 
 ## Core Strength of CrypSA
 
-CrypSA is strongest in systems where:
+CrypSA is hypothesized to be most suitable for systems where:
 
 > the history of events matters more than frame-by-frame simulation
 
@@ -81,7 +81,7 @@ Examples:
 
 Why it fits:
 
-* events can be validated independently
+* events can be validated against consistent context, including shared dependencies
 * snapshots + replay support long timelines
 * observers do not need constant synchronization
 
@@ -147,7 +147,7 @@ Examples:
 Why it struggles:
 
 * CrypSA allows observer-side simulation, with validation determining canonical outcomes
-* validation replaces continuous full authoritative simulation
+* authoritative simulation may still be necessary to supply trusted evidence
 * requires additional security, auditing, and trust layers
 
 ---
@@ -168,7 +168,7 @@ Examples:
 * CrypSA for economy + traditional synchronization for physics
 * CrypSA for persistence + snapshot injection into real-time systems
 
-This hybrid approach is often the most practical path.
+This hybrid approach is a candidate for evaluation; it must preserve the canonical acceptance boundary.
 
 ---
 
@@ -176,14 +176,14 @@ This hybrid approach is often the most practical path.
 
 CrypSA introduces important tradeoffs:
 
-### Gains
+### Potential gains (not measured)
 
 * replayability
 * auditability
 * persistence
 * deterministic reconstruction via replay
 * flexible observer-side simulation
-* reduced need for continuous centralized simulation
+* potentially reduced need for continuous centralized simulation
 
 ---
 
@@ -231,7 +231,7 @@ You should consider CrypSA if your system:
 You should avoid CrypSA if your system:
 
 * depends on frame-level precision
-* requires continuous authoritative simulation
+* requires continuous authoritative simulation for every canonical interaction (consider a hybrid instead)
 * relies heavily on continuous physics
 * cannot tolerate reconciliation corrections
 * requires strict real-time control of every interaction
