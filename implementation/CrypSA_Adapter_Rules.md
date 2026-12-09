@@ -44,7 +44,7 @@ The goal is to keep adapters:
 
 CrypSA separates responsibilities into:
 
-* **Truth** — validation and canonical event history  
+* **Canonical authority** — validation, atomic acceptance and canonical history  
 * **Translation** — adapters  
 * **Interpretation** — lenses  
 * **Experience** — UI and local simulation  
@@ -91,14 +91,14 @@ Adapters must not:
 * decide whether something is valid  
 * decide whether an event should be accepted  
 * decide what truth is  
-* assign canonical ordering or authority (e.g. `server_sequence`)  
+* assign canonical ordering or authority (e.g. `canonical_sequence`)  
 
 Truth belongs to:
 
 * canonical event history  
 * validation  
 * invariant enforcement  
-* server-side logic  
+* authorized atomic acceptance (independent of deployment)  
 
 ---
 
@@ -115,13 +115,9 @@ Adapters must not:
 
 Derived canonical state is:
 
-> a read-only result of canonical event history reconstruction  
+> a read-only view reconstructed from genesis, history and historical dependencies  
 
-Any change to canonical event history belongs to:
-
-* validation logic  
-* event application  
-* reconstruction systems  
+Only authorized atomic acceptance extends canonical history. Replay and event application read history and update derived projections.  
 
 ---
 
@@ -376,7 +372,7 @@ This is bad because it mixes:
 
 ### Adapters vs Runtime
 
-Runtime owns truth and behavior.
+Runtime enforces the acceptance contract; adapters expose read-only translated views.
 
 ---
 
@@ -417,3 +413,7 @@ If adapters stay boring, the architecture stays healthy.
 ## One Sentence Summary
 
 A CrypSA adapter is a narrow, read-only translation layer that prepares data for lenses or UI without mutating truth, enforcing rules, or becoming a hidden controller.
+
+## Candidate guidance boundary
+
+Follow [approved amendments](../spec/CrypSA_Contract_Amendments_v0.1.md). Dedicated adapters and prediction are optional. Examples are illustrative, not finalized schemas or runtime evidence. DEV06 semantic inspection and action discovery must use authorized read views and ordinary candidate submission; no direct mutation or lens-based confidentiality. DEV01 begins with a headless 4x4 grid and explicit canonical bootstrap.
