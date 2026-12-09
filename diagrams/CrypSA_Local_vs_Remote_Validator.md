@@ -83,7 +83,7 @@ In this model:
 
 This is useful for:
 
-* offline or single-observer operation
+* offline or single-observer operation for a universe under exclusive local authority
 * development and testing
 * local-first system design
 
@@ -109,7 +109,7 @@ This is useful for:
 * persistent multiplayer systems
 * centralized canonical authority
 
-A remote validator is what CrypSA refers to as a **server deployment**.
+A remote validator may run on server infrastructure; servers need not host validators.
 
 ---
 
@@ -117,9 +117,9 @@ A remote validator is what CrypSA refers to as a **server deployment**.
 
 This diagram exists to clarify that CrypSA does **not** require a permanently remote validator in order to preserve its core model.
 
-Both deployment forms support the same architecture:
+Both deployment forms support the same architecture. Moving authority requires controlled exclusive handover; disconnected observers cannot independently accept shared-world writes:
 
-* observers simulate locally
+* observers may simulate locally
 * candidate events cross the invariant boundary
 * the validator determines what becomes canonical
 
