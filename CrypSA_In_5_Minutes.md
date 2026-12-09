@@ -17,7 +17,7 @@ For a complete end-to-end explanation of how CrypSA operates at runtime, see:
 
 For how CrypSA affects infrastructure and scaling, see:
 
-→ CrypSA_Infrastructure_Implications.md
+→ architecture/CrypSA_Infrastructure_Implications.md
 
 ---
 
@@ -25,13 +25,13 @@ For how CrypSA affects infrastructure and scaling, see:
 
 CrypSA is a system where:
 
-* nothing is true until it is validated
+* proposed consequences become canonical only through atomic acceptance
 * truth is stored as a sequence of events
-* all state is derived from those events
+* derived canonical state is reconstructed from genesis, history and historical dependencies
 
 In CrypSA:
 
-* **observers** simulate locally
+* **observers** may simulate locally or consume history read-only
 * actions are proposed as **candidate events**
 * a **validator** evaluates those events
 * If accepted, an event becomes canonical and is appended to canonical event history
@@ -124,7 +124,7 @@ Think of CrypSA like this:
 * the validator determines what becomes canonical
 * observers simulate what they think is happening
 * only validated events become part of canonical event history
-* everything else is local prediction
+* other state may be local, predictive, interpretive, presentational or operational
 
 The system is easiest to understand as **four separate responsibilities**.
 
@@ -149,7 +149,7 @@ This layer defines what is real.
 
 If something is not part of canonical event history:
 
-> it did not happen
+> it is not an accepted canonical consequence (genesis establishes initial context)
 
 This is where the validator operates.
 
@@ -225,7 +225,7 @@ But:
 Given the same:
 
 * canonical event history
-* interpretation logic
+* immutable genesis and compatible historical consequence semantics and dependencies
 
 all observers derive equivalent derived canonical state via replay.
 
@@ -235,7 +235,7 @@ all observers derive equivalent derived canonical state via replay.
 
 CrypSA does not require validation to be remote.
 
-A validator may run locally, remotely, or transition between them.
+A validator may run locally or remotely. Transition requires controlled exclusive authority handover.
 
 ### Resilience
 
@@ -339,7 +339,7 @@ CrypSA is not ideal for:
 
 ## If You Understand This, You Understand CrypSA
 
-* events become canonical only after validation
+* resolved consequences become canonical only through atomic acceptance
 * canonical event history is the source of truth
 * derived canonical state is reconstructed via replay
 * observers simulate locally and reconcile
