@@ -40,12 +40,12 @@ CrypSA is currently:
 
 CrypSA is:
 
-* architecturally complete
+* architecture candidate under review
 * runtime incomplete
 
 The project has moved beyond a conceptual idea and now includes:
 
-* formal specifications
+* draft and defined specification contracts; formal schemas pending SPEC02
 * a defined runtime model
 * a clear implementation direction
 
@@ -60,16 +60,14 @@ CrypSA separates responsibilities into four layers:
 * **Interpretation** — lenses determining observer meaning
 * **Experience** — UI and local simulation
 
-The validator controls truth.
+The validator exercises acceptance authority through atomic commit.
 
-👉 The validator defines what becomes canonical and therefore controls canonical truth.
-
-Observers simulate locally.
+Observers may simulate locally.
 
 * canonical event history is ordered via canonical_sequence
-* canonical event history is the source of truth
+* canonical history records evolution within immutable genesis and historical semantics
 
-If accepted, an event becomes canonical and is appended to canonical event history.
+Atomic acceptance commits resolved consequences, contiguous sequence and terminal outcome.
 
 ---
 
@@ -166,7 +164,7 @@ It demonstrates:
 Status:
 
 * complete for its intended purpose
-* stable and internally consistent
+* historically described as stable for teaching; not verified against the amended contracts
 * frozen except for bug fixes and documentation updates
 
 Important:
@@ -180,7 +178,7 @@ Important:
 
 A minimal validator design has been defined in:
 
-* `CrypSA_Minimal_Server_v0.1.md`
+* [Minimal validator](minimal_validator/CrypSA_Minimal_Validator_v0.1.md)
 
 This document describes:
 
@@ -229,7 +227,7 @@ It exists to:
 CrypSA is currently focused on proving:
 
 1. that canonical event-driven truth with deterministic ordering is viable
-2. that invariant-based validation can replace full server simulation
+2. whether invariant-based validation can reduce authoritative simulation requirements in suitable domains
 3. that observers can reconstruct derived canonical state from canonical event history
 4. that observer reconciliation is manageable
 5. that deterministic reconstruction via replay of canonical event history ordered via canonical_sequence is reliable
@@ -241,7 +239,7 @@ CrypSA is currently focused on proving:
 Given the same:
 
 * canonical event history
-* interpretation logic
+* immutable genesis and compatible historical semantics and dependencies
 
 reconstruction must produce equivalent derived canonical state
 
@@ -277,12 +275,12 @@ This introduces:
 
 Immediate priorities:
 
-1. build the minimal validator runtime
-2. connect multiple observers
-3. test validation and conflict resolution
-4. validate replay and reconstruction
-5. test reconnect and snapshot recovery
-6. validate canonical ordering under network conditions
+1. Complete candidate verification and review.
+2. SPEC02 formal contracts and DESIGN01 technology selection.
+3. DEV01 volatile core and replay; DEV02 conflicts and prediction.
+4. DEV03 durable recovery; DEV04 transport.
+5. DEV05 snapshots; DEV06 semantic workshop.
+6. DEV07 expanded Mint; DEV08 independent replay.
 
 ---
 
@@ -290,7 +288,7 @@ Immediate priorities:
 
 Long-term evolution is described in:
 
-👉 `CrypSA_Roadmap.md`
+[Roadmap](../CrypSA_Roadmap.md)
 
 ---
 
@@ -332,10 +330,14 @@ Use these for background only, not as the current source of truth.
 
 ### To understand how to build it
 
-* `CrypSA_Minimal_Server_v0.1.md`
+* [Minimal validator](minimal_validator/CrypSA_Minimal_Validator_v0.1.md)
 
 ---
 
 ## One Sentence Summary
 
 CrypSA is a defined architecture with formal specifications and a completed teaching prototype, now moving toward its first real runtime implementation through a minimal validator while preserving canonical event history as the source of truth, canonical ordering via canonical_sequence, and deterministic reconstruction via replay.
+
+## Candidate evidence boundary
+
+See [approved amendments](../spec/CrypSA_Contract_Amendments_v0.1.md) and [conformance traceability](../spec/conformance/SPEC01J7_Traceability.md). The teaching code is preserved, not the reference runtime. Earlier static research identified shallow nested immutability, permissive payload handling, simplified identity and persistence, and missing durable atomic acceptance evidence. These are static findings, not newly executed failures. Preserve useful fixture-driven scenarios, explicit intent boundaries, headless tests and read-only adapters; independently verify their successors. No runtime conformance, performance advantage or maturity promotion follows from documentation checks. DEV01 starts with a separate volatile headless grid runtime; durability and networking follow in DEV03 and DEV04.
