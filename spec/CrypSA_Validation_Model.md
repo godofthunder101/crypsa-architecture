@@ -42,3 +42,27 @@ conflict_lost MUST NOT assume prior validity without evidence. Reuse denial MUST
 Trusted simulation evidence is required when a domain rule depends on it. Optional monitoring cannot waive mandatory invariants or silently change acceptance. Local-only experience does not require canonical validation. Reduced validator workload is a hypothesis, not a measured guarantee.
 
 See [Event Model](CrypSA_Event_Model.md) and [Consistency Model](CrypSA_Consistency_Model.md).
+
+## Explanatory checks and examples (non-normative)
+
+Schema checks establish required fields, types and supported structure. Identity checks distinguish an existing mutable target, a proposed new identity, a historical reference and a definition reference. Authentication establishes the principal; authorization determines whether that principal may perform the requested action. A valid actor identifier alone does not establish permission.
+
+Explicit preconditions express submission assumptions. Mandatory rules independently check constraints such as exclusive occupancy, resource sufficiency, permitted transitions and applicable costs. For example, a transfer can require a sufficient source balance and a valid destination even when the candidate lists no preconditions. Resolved postconditions protect the complete resulting change, not just each effect in isolation.
+
+Simulation checks may verify relevant facts when required by the domain. Monitoring may detect patterns or support moderation, but cannot substitute for mandatory acceptance checks. Local UI and simulation are outside canonical validation unless their facts become relevant to a canonical decision.
+
+## Illustrative failure handling (non-normative)
+
+| Situation | Expected handling under the contract |
+| --- | --- |
+| Same bound submission retried after lost response | Resolve original terminal outcome |
+| Delayed proposal against changed ownership | Evaluate consistent current context and applicable assumptions |
+| Competing exclusive claims | Accept only eligible consequences in canonical order |
+| Compatible changes in the same scope | May both succeed |
+| Required historical rule missing | Fail closed as operational failure |
+| Commit outcome uncertain | Resolve uncertainty before reprocessing |
+| Unverified actor claim | Authenticate and authorize independently |
+
+Different arrival orders can produce different valid outcomes. Determinism concerns equivalent verified inputs and context, not identical outcomes across different histories. A rejection code describes the applicable failure; exact precedence is deferred to SPEC02.
+
+The potential workload benefit of validating discrete consequences rather than simulating every local interaction remains experimental. Correctness and security also depend on storage, replay, transport and authority controls. See [Runtime Model](../architecture/CrypSA_Runtime_Model.md) and [Observer Simulation and Security](../architecture/CrypSA_Observer_Simulation_And_Security.md).
