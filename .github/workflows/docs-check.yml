@@ -22,9 +22,15 @@ jobs:
       - name: Determine base ref
         id: base
         shell: bash
+        env:
+          PR_BASE: ${{ github.base_ref }}
+          PUSH_BEFORE: ${{ github.event.before }}
         run: |
           if [[ "${{ github.event_name }}" == "pull_request" ]]; then
-            echo "ref=origin/${{ github.base_ref }}" >> "$GITHUB_OUTPUT"
+            echo "ref=origin/$PR_BASE" >> "$GITHUB_OUTPUT"
+          elif [[ "$GITHUB_REF" == "refs/heads/main" ]]; then
+            git rev-parse --verify "$PUSH_BEFORE^{commit}" >/dev/null
+            echo "ref=$PUSH_BEFORE" >> "$GITHUB_OUTPUT"
           else
             echo "ref=origin/main" >> "$GITHUB_OUTPUT"
           fi
