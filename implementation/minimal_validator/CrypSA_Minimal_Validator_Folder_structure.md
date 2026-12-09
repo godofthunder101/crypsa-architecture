@@ -49,6 +49,8 @@ The file structure is intended to reinforce those boundaries.
 
 ## Recommended Top-Level Structure (Example)
 
+The TypeScript layout below is illustrative, not a language selection. DESIGN01 will select technology. Add explicit genesis/historical semantics, authenticated principal binding, operational outcome ledger and a single acceptance transaction boundary spanning event, sequence and outcome. Transport and snapshots are later stages.
+
 ```text
 minimal-validator/
 ├── src/
@@ -183,7 +185,7 @@ This keeps message contracts explicit.
 Typically responsible for:
 
 * tracking connected observers
-* storing last known `server_sequence`
+* storing last known `canonical_sequence`
 * identifying which observers need which updates
 
 This is observer/session coordination, not truth logic.
@@ -219,7 +221,7 @@ Examples:
 
 * `canonical_event_id`
 * `source_event_id`
-* `server_sequence`
+* `canonical_sequence`
 * `accepted_at`
 
 ---
@@ -240,7 +242,7 @@ This is intake preparation, not full validation.
 
 May Handle:
 
-* tracking processed `event_id`s
+* tracking universe/submission IDs bound to authenticated principal and semantic content
 * preventing duplicate canonicalization
 * mapping duplicates to prior outcomes
 
@@ -364,10 +366,10 @@ This represents the canonical log.
 
 Responsible for:
 
-* assigning `server_sequence`
+* assigning `canonical_sequence`
 * ensuring strictly increasing canonical order
 
-Keep sequence assignment explicit and isolated.
+Sequence allocation must participate in the same atomic acceptance transaction; rollback must not consume a sequence.
 
 ---
 
@@ -378,7 +380,7 @@ Typically responsible for:
 * writing canonical events to storage
 * reading persisted canonical events from disk
 
-In v0.1, this can be a simple append-only file.
+DEV01 may use volatile storage. DEV03 requires a demonstrated atomic durable transaction across event, sequence and outcome; a simple append-only file alone is insufficient evidence.
 
 ---
 
@@ -450,7 +452,7 @@ These files reconstruct derived state from canonical history.
 Typically responsible for:
 
 * reconstructing derived state from history
-* replaying events in `server_sequence` order
+* replaying events in `canonical_sequence` order
 * producing deterministic results
 
 ---
@@ -498,7 +500,7 @@ Typically responsible for:
 May handle:
 
 * creating snapshots from current derived canonical state
-* tagging them with `server_sequence`
+* tagging them with `canonical_sequence`
 
 ---
 
@@ -555,7 +557,7 @@ Responsible for reconnect support.
 
 Examples:
 
-* find last known `server_sequence`
+* find last known `canonical_sequence`
 * load snapshot
 * send event tail
 * restore observer consistency
@@ -642,16 +644,16 @@ Prove:
 
 Prove:
 
-* same history → same state
+* same genesis + history + historical semantics → equivalent derived canonical state
 * snapshot + tail = full replay
 
 ### `tests/conflicts/`
 
 Prove:
 
-* one event wins
+* incompatible consequences cannot both commit; compatible same-scope actions may both succeed
 * losing conflicts are rejected
-* validation is atomic within scope
+* validation context remains consistent through atomic acceptance
 
 ### `tests/reconnect/`
 
