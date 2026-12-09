@@ -24,7 +24,7 @@ The CrypSA teaching prototype is:
 
 It demonstrates:
 
-* canonical event history as the source of truth (ordered via canonical_sequence)
+* historical teaching model of ordered canonical event history and replay
 * validation against invariants
 * derived canonical state (via replay)
 * observer-side simulation and observer reconciliation
@@ -66,7 +66,7 @@ The prototype:
 
 * fulfills its teaching goals
 * reflects the CrypSA model in a local teaching context
-* has been refined to a stable and consistent state
+* was historically described as stable for teaching, not certified against amended contracts
 
 It is now:
 
@@ -140,6 +140,10 @@ Do not use it as:
 
 ## Summary
 
-The CrypSA teaching prototype is a completed, stable teaching artifact that demonstrates the architecture in a local, inspectable system.
+The CrypSA teaching prototype is a preserved teaching artifact illustrating the earlier architecture in a local, inspectable system.
 
 It is not a production runtime and will not be extended further; future CrypSA development will occur in separate programs.
+
+## Candidate evidence boundary
+
+See [approved amendments](../spec/CrypSA_Contract_Amendments_v0.1.md) and [conformance traceability](../spec/conformance/SPEC01J7_Traceability.md). The teaching code is preserved, not the reference runtime. Earlier static research identified shallow nested immutability, permissive payload handling, simplified identity and persistence, and missing durable atomic acceptance evidence. These are static findings, not newly executed failures. Preserve useful fixture-driven scenarios, explicit intent boundaries, headless tests and read-only adapters; independently verify their successors. No runtime conformance, performance advantage or maturity promotion follows from documentation checks. DEV01 starts with a separate volatile headless grid runtime; durability and networking follow in DEV03 and DEV04.
