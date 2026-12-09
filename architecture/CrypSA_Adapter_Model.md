@@ -34,7 +34,7 @@ They do not:
 
 * define truth
 * interpret meaning
-* execute logic
+* execute domain decision logic
 * mutate canonical state
 
 They exist to ensure:
@@ -224,9 +224,9 @@ Adapters may consume truth-derived data, but they do not define or modify it.
 
 Truth is:
 
-* created through validated events
+* extended through atomic acceptance of resolved consequences
 * stored in canonical event history
-* reconstructed into derived canonical state
+* reconstructed into derived canonical state using genesis and historical dependencies
 
 Adapters operate on data around truth boundaries, without affecting canonical truth.
 
@@ -241,7 +241,7 @@ The teaching prototype demonstrated that:
 * debugging becomes harder without structured translation layers
 * systems become harder to reason about without explicit boundaries
 
-Adapters are therefore a **required architectural boundary**, not an optional pattern.
+Translation is a logical responsibility; dedicated adapter components are optional. These teaching observations are not comparative performance evidence.
 
 ---
 
@@ -258,7 +258,7 @@ They do not:
 
 * define truth
 * interpret meaning
-* execute logic
+* execute domain decision logic
 
 ---
 
