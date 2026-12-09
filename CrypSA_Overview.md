@@ -56,7 +56,7 @@ In CrypSA:
 * systems propose **candidate events**  
 * a validator determines whether those events are accepted  
 * accepted events become **canonical and are appended to canonical event history**  
-* all systems derive state from those canonical events  
+* observers reconstruct derived canonical state using genesis, history and historical dependencies  
 
 ---
 
@@ -74,7 +74,7 @@ The validator is responsible for:
 * enforcing validation rules derived from applicable invariants  
 * determining what becomes canonical  
 
-👉 Truth is not assumed—it is **validated**
+👉 Eligibility is validated; resolved consequences become canonical through atomic acceptance
 
 ---
 
@@ -82,7 +82,7 @@ The validator is responsible for:
 
 Truth is not stored as state.
 
-It exists only as:
+Canonical evolution is recorded within immutable genesis and historical semantics as:
 
 👉 **an ordered sequence of canonical events**
 
@@ -96,7 +96,7 @@ This sequence is:
 
 ### 3. State Is Derived, Not Stored as Truth
 
-All state in CrypSA is:
+Derived canonical state in CrypSA is:
 
 * derived from canonical event history  
 * reconstructable through replay  
@@ -122,12 +122,12 @@ This enables:
 
 ---
 
-### 5. Observers Simulate Locally
+### 5. Observers May Simulate Locally
 
 Observers:
 
-* simulate the system locally  
-* perform prediction  
+* may simulate the system locally  
+* may perform prediction  
 * provide responsiveness  
 
 But:
@@ -170,12 +170,12 @@ At a high level, CrypSA operates like this:
 ## Key Concepts
 
 ### Validator  
-Defines canonical truth by validating events.
+Enforces invariants and atomically commits resolved consequences.
 
 ---
 
 ### Observer  
-Simulates locally and proposes candidate events.
+Consumes canonical history; may simulate and propose candidate events.
 
 ---
 
@@ -246,10 +246,10 @@ to
 
 CrypSA is an architecture where:
 
-* truth is defined by validated events  
+* canonical evolution is recorded through atomic acceptance  
 * canonical event history is the source of truth  
-* state is derived through replay  
-* observers simulate locally  
+* derived canonical state is reconstructed through replay  
+* observers may simulate locally  
 * validation rules derived from applicable invariants protect canonical truth  
 
 And most importantly:
