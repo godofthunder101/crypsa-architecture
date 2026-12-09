@@ -51,7 +51,7 @@ H --> I[Observer Reads State or Optionally Simulates]
 
 Canonical event history defines what is real.
 
-It is produced through validation by the validator and is the only authoritative record of the universe.
+Canonical evolution is recorded through atomic acceptance within immutable genesis and historical semantics.
 
 Snapshots do not replace history.
 
