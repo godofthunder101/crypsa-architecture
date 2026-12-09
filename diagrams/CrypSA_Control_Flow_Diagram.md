@@ -31,7 +31,7 @@ Translate (Adapters)
    ↓
 Interpret (Lenses)
    ↓
-Simulate (using observer local state)
+Optionally simulate (using observer local state)
    ↓
 Invariant Boundary Check
    ├── No → Remain Local
@@ -41,9 +41,7 @@ Invariant Boundary Check
                   ↓
            Accepted?
             ├── No → Reject → Observer corrects local state
-            └── Yes → Assign canonical_sequence
-                          ↓
-                   Append to Canonical Event History
+            └── Yes → Atomically commit event, sequence and outcome
                           ↓
                    Observers reconstruct derived canonical state
 ````
@@ -54,7 +52,7 @@ Invariant Boundary Check
 
 ```text
 1. OBSERVER RECONSTRUCTS WORLD
-   - from canonical event history
+   - from genesis, canonical event history and historical dependencies
    - identity + genome + invariant-relevant state
    - via replay
 
@@ -71,7 +69,7 @@ Invariant Boundary Check
 
         ↓
 
-4. LOCAL SIMULATION
+4. OPTIONAL LOCAL SIMULATION
    - movement, physics, prediction, effects
 
         ↓
@@ -97,9 +95,7 @@ Invariant Boundary Check
                         ↓
                 ACCEPTED?
                   ├── NO → REJECT → Observer corrects local state
-                  └── YES → ASSIGN canonical_sequence
-                                      ↓
-                          9. APPEND TO CANONICAL EVENT HISTORY
+                  └── YES → 9. ATOMIC COMMIT OF EVENT, SEQUENCE AND OUTCOME
                                       ↓
                           10. OBSERVERS RECONSTRUCT DERIVED CANONICAL STATE
 ```
@@ -162,7 +158,7 @@ If the action affects canonical truth:
 
 The validator may run locally or remotely, but its role does not change.
 
-Validation determines whether the action becomes part of canonical truth.
+Validation determines eligibility; atomic acceptance records resolved consequences. Operational failures are distinct from rejection.
 
 ---
 
