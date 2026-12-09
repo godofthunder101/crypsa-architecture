@@ -65,8 +65,8 @@ For formal responsibility boundaries, see:
 Most diagrams support:
 
 * `../architecture/CrypSA_Runtime_Model.md` — conceptual flow
-* `../architecture/CrypSA_Worked_Example.md` — step-by-step system walkthrough
-* `../architecture/CrypSA_Architecture_Overview.md` — system structure
+* `../CrypSA_Worked_Example.md` — step-by-step system walkthrough
+* `../CrypSA_Architecture_Overview.md` — system structure
 
 ---
 
@@ -94,9 +94,9 @@ And must reflect these core principles:
 
 * the validator defines what becomes canonical
 * canonical event history is the source of truth
-* If accepted, an event becomes canonical and is appended to canonical event history
+* atomic acceptance commits resolved event, sequence and terminal outcome
 * the invariant boundary defines where candidate events are evaluated before becoming canonical
-* derived canonical state is reconstructed via replay of canonical event history
+* derived canonical state is reconstructed from genesis, canonical event history and historical dependencies
 * derived canonical state is not a source of truth
 
 Diagrams must not introduce alternative models or terminology.
@@ -115,7 +115,7 @@ Diagrams must use consistent CrypSA terminology:
 
 If “server” is used, it must be clear that:
 
-> a server is a deployment of a validator, not the definition of the role
+> a server is deployment infrastructure and may host a validator
 
 ---
 
@@ -123,7 +123,7 @@ If “server” is used, it must be clear that:
 
 All terminology used in diagrams must align with:
 
-→ `../architecture/CrypSA_Terminology_Primer.md`
+→ `../CrypSA_Terminology_Primer.md`
 
 Terms must not be redefined within diagrams.
 
