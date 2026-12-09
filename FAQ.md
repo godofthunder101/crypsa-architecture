@@ -50,7 +50,7 @@ A server is simply one way to deploy a validator.
 
 Yes.
 
-CrypSA fully supports offline operation using a **local validator**.
+A local validator can operate offline for a universe over which it holds exclusive acceptance authority. Offline shared-world writes cannot be accepted independently of that authority.
 
 In this mode:
 
@@ -70,7 +70,7 @@ It depends on how the system is deployed.
 ### If using a remote validator
 
 * the observer continues local simulation
-* no new canonical events can be accepted
+* the disconnected observer cannot obtain new acceptance from the remote validator; other connected actors may continue
 * canonical updates stop arriving
 * local derived state may temporarily diverge
 
@@ -79,7 +79,7 @@ When the connection is restored:
 * canonical updates are fetched
 * canonical event history is synchronized
 * reconstruction via replay of canonical event history occurs
-* the observer converges to derived canonical state
+* the observer converges given reachable trusted authority, eventual delivery and complete compatible dependencies
 
 ---
 
@@ -136,7 +136,7 @@ This allows:
 
 * responsiveness
 * flexibility
-* reduced synchronization overhead
+* potentially reduced synchronization overhead (unverified)
 
 The validator still defines what becomes canonical.
 
@@ -144,7 +144,7 @@ The validator still defines what becomes canonical.
 
 ## Is this just event sourcing?
 
-It is similar, but not identical.
+CrypSA builds on event sourcing and related established patterns. Its proposed contribution is a particular combination of canonical acceptance, reconstruction and observer boundaries; novelty and comparative benefits are unproven.
 
 Event sourcing:
 
@@ -197,8 +197,8 @@ Both actions may be submitted.
 The validator:
 
 * evaluates both
-* accepts one valid event
-* rejects the other
+* serializes acceptance against consistent context
+* may accept both compatible actions, or reject an action whose constraints fail
 
 If accepted, an event becomes canonical and is appended to canonical event history.
 
@@ -210,7 +210,7 @@ The rejected observer reconciles via canonical event replay.
 
 If an observer predicts incorrectly:
 
-* the validator rejects the event
+* the validator may reject the intent or accept different resolved consequences
 * the observer corrects its local state via replay of canonical event history
 
 This is expected and correct behavior.
@@ -229,7 +229,7 @@ In addition:
 
 * observers emit candidate events representing intent
 * canonical changes occur only through validation
-* adapters and lenses prevent direct access to runtime internals
+* authorization and controlled acceptance interfaces protect runtime internals; adapters and lenses are not security boundaries
 
 ---
 
@@ -240,7 +240,7 @@ Yes — at the canonical level.
 Given the same:
 
 * canonical event history
-* interpretation logic
+* immutable genesis and compatible historical consequence semantics and dependencies
 
 all observers must derive equivalent derived canonical state via replay of canonical event history.
 
@@ -250,7 +250,7 @@ all observers must derive equivalent derived canonical state via replay of canon
 
 Not as truth.
 
-* canonical truth = canonical event history
+* canonical evolution = history within immutable genesis and historical semantics
 * derived canonical state = reconstructed via replay
 * snapshots = reconstruction checkpoints
 
@@ -282,7 +282,7 @@ You can:
 
 * start with a local validator
 * build and test the full system offline
-* later move validation to a remote system
+* later move validation to a remote system through controlled exclusive authority handover
 
 Without changing:
 
