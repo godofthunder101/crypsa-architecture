@@ -35,7 +35,7 @@ The server:
 * resolves interactions
 * synchronizes updates
 
-This becomes expensive and difficult to scale.
+This can become expensive; comparative costs depend on workload and implementation.
 
 ---
 
@@ -44,7 +44,7 @@ This becomes expensive and difficult to scale.
 CrypSA changes what is synchronized:
 
 ```text
-Observer → Local Simulation → Invariant Boundary → Validator → Canonical Event History
+Observer → Local Simulation → Invariant Boundary → Validator → Atomic Acceptance → Canonical Event History
 ```
 
 Instead of synchronizing full state, CrypSA synchronizes:
@@ -74,10 +74,10 @@ The Mint defines:
 Observers reconstruct objects from canonical inputs:
 
 ```text
-Identity + Genome + Canonical Event History → Object
+Genesis + Identity + Genome + History + Historical Semantics → Object
 ```
 
-This removes the need for full server-side simulation.
+This may reduce simulation requirements in suitable domains; authoritative simulation is permitted.
 
 ---
 
@@ -115,7 +115,7 @@ This boundary separates simulation from canonical event history.
 When an action affects canonical event history:
 
 ```text
-Candidate Event → Validation → Accept / Reject
+Candidate Event → Validation → Atomic Acceptance or Rejection
 ```
 
 If accepted:
@@ -125,7 +125,7 @@ If accepted:
 ```
 
 The validator evaluates candidate events against invariants.
-It does not simulate the world.
+It need not simulate the full world; trusted simulation evidence may be required.
 
 ---
 
@@ -139,7 +139,7 @@ Canonical Data → Lenses → Observer Experience
 
 Lenses define:
 
-* visibility
+* presentation visibility (not access control)
 * interaction
 * meaning
 
@@ -165,7 +165,7 @@ Conceptual layering (top to bottom):
 Experience → Interpretation → Translation → Truth
 ```
 
-* observers simulate locally
+* observers may simulate locally
 * lenses interpret
 * adapters translate
 * the validator protects canonical event history
@@ -185,6 +185,7 @@ Mint
 → Experience (Simulation/UI)
 → Invariant Boundary
 → Validation
+→ Atomic Acceptance
 → Canonical Event History (ordered via canonical_sequence)
 ```
 
@@ -196,7 +197,7 @@ Mint
 
 And:
 
-> validation determines what becomes canonical truth, and ordering defines how it is applied
+> validation determines eligibility; atomic acceptance records consequences, and ordering defines how they are applied
 
 ---
 
