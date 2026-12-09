@@ -78,7 +78,7 @@ You must have:
 ### Required Guarantee
 
 ```text
-Same input → same canonical history (ordered via canonical_sequence) → same derived state
+Equivalent ordered inputs + genesis + rules + verified authority + trusted evidence → equivalent decisions and consequences → equivalent derived state
 ```
 
 If this is not true locally:
@@ -98,7 +98,7 @@ Validator Process (local machine)
 
 At this stage:
 
-* communication may still be in-memory or local IPC
+* communication uses local IPC after process separation
 * no real networking yet
 * validator still runs locally
 
@@ -135,6 +135,7 @@ Validator → WebSocket → Observer
 
 You must now handle:
 
+* authenticated integrity, bounded intake and independent outcome/event delivery
 * out-of-order messages
 * duplicate messages
 * delayed messages
@@ -180,7 +181,7 @@ Canonical events must remain consistent.
 Validation must produce the same result:
 
 ```text
-same event + same state → same outcome
+same semantic intent + consistent context + rules + verified authority + trusted evidence → equivalent decision and consequences
 ```
 
 ---
@@ -189,7 +190,7 @@ same event + same state → same outcome
 
 * append-only
 * strictly ordered (`canonical_sequence`)
-* identical regardless of deployment
+* preserved exactly when migrating an existing universe; equivalent consequences in separate controlled test runs
 
 ---
 
@@ -198,7 +199,7 @@ same event + same state → same outcome
 Replay must produce identical derived state:
 
 ```text
-same history (ordered via canonical_sequence) → same world
+same genesis + ordered history + compatible historical dependencies → equivalent derived canonical state
 ```
 
 ---
@@ -215,7 +216,7 @@ Observers must not bypass validation.
 
 Observers must still:
 
-* predict locally
+* optionally predict locally
 * receive canonical updates
 * reconcile differences
 
@@ -351,8 +352,8 @@ Run:
 Compare:
 
 ```text
-canonical event history → identical  
-derived state → identical  
+equivalent ordered inputs and context → equivalent resolved consequences
+derived canonical state → semantically equivalent  
 ```
 
 ---
@@ -363,8 +364,8 @@ Submit conflicting events from multiple observers.
 
 Verify:
 
-* only one is accepted
-* others are rejected
+* incompatible consequences cannot both commit
+* compatible same-scope actions may both commit
 * results are consistent
 
 ---
@@ -378,7 +379,8 @@ Simulate:
 
 Verify:
 
-* snapshot + event tail restores state
+* complete replay restores state; verified snapshot + tail is an additional DEV05 path
+* pending submission outcomes are resolved
 * no divergence remains
 
 ---
@@ -430,9 +432,9 @@ Each step should fully work before moving forward.
 This document builds on:
 
 * `CrypSA_Local_First_Development_Approach.md`
-* `CrypSA_Minimal_Validator_v0.1.md`
-* `architecture/CrypSA_Validator_Deployment_Model.md`
-* `spec/` (authoritative behavior)
+* [Minimal validator](minimal_validator/CrypSA_Minimal_Validator_v0.1.md)
+* [Validator deployment](../architecture/CrypSA_Validator_Deployment_Model.md)
+* [Specification](../spec/README.md) (authoritative behavior)
 
 ---
 
@@ -455,3 +457,7 @@ Only transport and deployment should change.
 ## One Sentence Summary
 
 CrypSA migration from local to remote moves the validator across a network boundary while preserving identical validation, canonical event history, canonical ordering, and replay behavior.
+
+## Controlled authority handover
+
+This is a conceptual safety checklist, not a finalized migration protocol. Before transferring an existing universe, stop intake at the source, resolve uncertain commits, establish a consistent committed boundary, and preserve genesis, history, historical dependencies, operational outcome ledger and authority configuration. Verify destination reconstruction and outcome continuity before enabling acceptance. Fence the old authority before enabling the new one; never allow simultaneous acceptance. If fencing or commit status cannot be established, remain unavailable rather than risk competing histories. Rollback requires another controlled exclusive handover; never rewind committed history. Reconstruction alone does not grant authority. Exact fencing and failure mechanisms require DESIGN01 and subsequent verification.
