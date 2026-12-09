@@ -34,3 +34,15 @@ Candidate intent → validation → eligible resolved consequence → atomic acc
 * [Validation Model](CrypSA_Validation_Model.md)
 * [Replay Model](CrypSA_Replay_Model.md)
 * [State Model](../architecture/CrypSA_State_Model.md)
+
+## Explanatory rationale (non-normative)
+
+The distinction concerns authority, not physical storage. A database may contain authoritative accepted records, immutable genesis, historical dependencies, materialized projections and operational records side by side. Their roles do not change because they share a storage engine.
+
+For example, an inventory projection showing 50 ore is useful for a purchase check at the corresponding history boundary. Editing the projection to show 100 ore does not establish a canonical acquisition. A valid acquisition is represented by an accepted consequence and then reflected in the projection.
+
+A derived projection is replaceable because it can be reconstructed from verified inputs. This does not imply that all data is disposable: local preferences and terminal rejection outcomes may have no representation in canonical history. Recovery is possible only when the necessary dependencies and operational records remain available.
+
+A latest projection is not necessarily a consistent projection. A validator needs the appropriate consistent context for acceptance; observers may temporarily lag or predict ahead without gaining authority. Equivalent canonical projections at the same boundary are distinct from equivalent observer experiences.
+
+This specification does not select storage engines, caching strategies, replay algorithms or presentation implementations. See [Snapshot Model](CrypSA_Snapshot_Model.md) for checkpoint requirements.
