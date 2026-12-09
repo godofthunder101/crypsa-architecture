@@ -49,8 +49,10 @@ subgraph "Experience Layer"
     F[UI / Observer Experience]
 end
 
-V --> A
+V --> T[Atomic Acceptance]
+T --> A
 A --> B
+G[Genesis and Historical Semantics] --> B
 B --> D
 C --> D
 D --> E
@@ -80,7 +82,7 @@ The validator:
 
 Derived canonical state is useful, but it is not more authoritative than canonical event history.
 
-> Canonical truth is defined by validation, not by derived state.
+> Canonical evolution is recorded by atomic acceptance, not by derived state.
 
 ---
 
@@ -129,7 +131,7 @@ Lenses belong to the **interpretation layer**.
 They:
 
 * interpret adapted data
-* determine visibility and interaction relevance
+* determine presentation visibility and interaction relevance, not access control
 * define interaction meaning
 * produce observer-specific views
 
@@ -160,7 +162,7 @@ This is what the observer experiences.
 
 And critically:
 
-> truth is established by validation before it flows into the rest of the system
+> committed consequences precede reconstruction and optional translation, interpretation and experience
 
 This separation is one of the core architectural boundaries in CrypSA.
 
