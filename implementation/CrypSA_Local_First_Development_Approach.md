@@ -32,7 +32,7 @@ It is an implementation strategy, not a runtime specification.
 
 This document assumes you are building:
 
-→ `implementation/CrypSA_Minimal_Validator_v0.1.md`
+→ [Minimal validator](minimal_validator/CrypSA_Minimal_Validator_v0.1.md)
 
 Follow this document alongside the minimal validator implementation.
 
@@ -83,11 +83,11 @@ It lets builders first prove:
 
 Local Phase:
 
-Observer → Validator → Canonical Event History → Replay → Observer
+Observer → Validator → Atomic Acceptance → Canonical History → Replay (genesis + dependencies) → Observer
 
 Remote Phase:
 
-Observer → Network → Validator → Canonical Event History → Network → Observer
+Observer → Authenticated Transport → Validator → Atomic Acceptance → Canonical History → Transport → Observer
 
 ---
 
@@ -107,7 +107,7 @@ Begin with a minimal local deployment:
 * an append-only canonical event history
 * a validation pipeline:
 
-  * schema → identity → preconditions → invariants → rules
+  * bounded intake, authentication, principal/content binding, consistent context, mandatory checks, resolved consequences and atomic acceptance
 * deterministic replay that produces derived canonical state
 * a simple observer that can submit candidate events
 
@@ -129,7 +129,7 @@ Before introducing networking, confirm that the CrypSA model works locally.
 #### You should verify:
 
 * submitting a candidate event triggers validation
-* If accepted, an event becomes canonical and is appended to canonical event history
+* atomic acceptance commits resolved event, contiguous sequence and terminal outcome together
 * `canonical_sequence` is assigned correctly
 * replay produces the same derived canonical state every time
 * rejected events do not affect canonical event history
@@ -139,7 +139,7 @@ Before introducing networking, confirm that the CrypSA model works locally.
 
 ### Step 3 — Introduce Remote Deployment
 
-Once the validator model is working locally, introduce a transport boundary.
+After DEV01 volatile core, DEV02 conflict/prediction and DEV03 durable recovery are verified, introduce DEV04 transport.
 
 This may involve:
 
@@ -160,8 +160,8 @@ This may involve:
 A correct CrypSA implementation preserves the following across deployment changes:
 
 * observers submit candidate events
-* validator determines truth
-* If accepted, an event becomes canonical and is appended to canonical event history
+* validator exercises acceptance authority through atomic commit
+* atomic acceptance commits resolved event, contiguous sequence and terminal outcome together
 * canonical event history remains append-only
 * canonical event history remains ordered via `canonical_sequence`
 * replay remains deterministic and ordered via `canonical_sequence`
@@ -179,7 +179,7 @@ If these change when moving to a remote validator:
 You have successfully completed local-first development when:
 
 * a candidate event can be submitted
-* If accepted, an event becomes canonical and is appended to canonical event history
+* atomic acceptance commits resolved event, contiguous sequence and terminal outcome together
 * `canonical_sequence` is assigned correctly
 * replay produces deterministic derived canonical state
 * observers reconcile correctly
@@ -193,8 +193,8 @@ After the core system works locally, additional concerns can be layered in:
 * network transport (e.g. WebSocket)
 * session management
 * reconnect handling
-* authentication
-* persistence strategies
+* remote authentication mechanisms (local principal binding is already mandatory)
+* durable persistence strategies (DEV03 before DEV04 transport)
 * snapshot distribution
 * multi-observer synchronization
 
@@ -252,9 +252,9 @@ A local validator must behave exactly like a real validator, including:
 
 This document complements:
 
-* `architecture/CrypSA_Validator_Deployment_Model.md`
-* `implementation/CrypSA_Minimal_Validator_v0.1.md`
-* `implementation/CrypSA_Local_First_Design_Pattern.md`
+* [Validator deployment](../architecture/CrypSA_Validator_Deployment_Model.md)
+* [Minimal validator](minimal_validator/CrypSA_Minimal_Validator_v0.1.md)
+* [Local-first design](CrypSA_Local_First_Design_Pattern.md)
 
 This document defines the **recommended development path**.
 
@@ -281,3 +281,7 @@ This keeps the truth model stable while allowing complexity to be introduced in 
 ## One Sentence Summary
 
 CrypSA should be built local-first: start with a real local validator, prove validation and replay locally, then move to host-based or remote deployment without changing canonical truth or canonical ordering.
+
+## Staged profile boundary
+
+Follow [approved amendments](../spec/CrypSA_Contract_Amendments_v0.1.md). DEV01 is volatile, DEV02 adds conflicts and prediction, DEV03 demonstrates durability, DEV04 introduces transport, DEV05 snapshots. No local shortcut may bypass mandatory invariants or principal/content binding. Migration of an existing universe requires exclusive authority handover and operational ledger continuity.
