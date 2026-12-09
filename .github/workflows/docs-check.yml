@@ -4,7 +4,7 @@ on:
   pull_request:
     types: [opened, edited, synchronize, reopened]
   push:
-    branches: [main]
+    branches: [main, spec/spec01j-candidate]
 
 jobs:
   docs-gate:
@@ -16,6 +16,9 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Regression fixtures
+        run: python3 scripts/test_docs_gate.py
+
       - name: Determine base ref
         id: base
         shell: bash
@@ -23,7 +26,7 @@ jobs:
           if [[ "${{ github.event_name }}" == "pull_request" ]]; then
             echo "ref=origin/${{ github.base_ref }}" >> "$GITHUB_OUTPUT"
           else
-            echo "ref=HEAD~1" >> "$GITHUB_OUTPUT"
+            echo "ref=origin/main" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Run CrypSA docs gate
