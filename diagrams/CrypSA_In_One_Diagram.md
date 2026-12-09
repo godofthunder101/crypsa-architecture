@@ -35,7 +35,7 @@ flowchart LR
 
 subgraph Observer
 A[Observer Reconstruction]
-B[Local Simulation]
+B[Optional Local Simulation]
 C[User Action]
 D[Candidate Event Creation]
 end
@@ -46,7 +46,7 @@ end
 
 subgraph Validator
 F[Validation Pipeline]
-G[Accept or Reject]
+G[Eligibility Decision]
 H[Canonical Event History]
 end
 
@@ -69,11 +69,15 @@ E -->|Local Only| B
 
 F --> G
 
-G -->|Accepted| H
-G -->|Rejected| B
+G -->|Eligible| T[Atomic Acceptance]
+T -->|Committed| H
+G -->|Ineligible| R[Rejection Outcome]
+R --> A
+T -->|Uncertain| U[Resolve Commit]
 
 H --> I
 I --> J
+P[Genesis and Historical Semantics] --> J
 J --> K
 K --> A
 ````
@@ -88,7 +92,7 @@ K --> A
 
 Observers begin by reconstructing the world:
 
-* from canonical event history
+* from genesis, canonical event history and historical dependencies
 * via replay
 * producing derived canonical state
 
@@ -98,7 +102,7 @@ This forms the baseline for all interaction.
 
 ### 2. Local Simulation (Experience Layer)
 
-Observers simulate:
+Interactive observers may simulate:
 
 * movement
 * prediction
@@ -187,7 +191,7 @@ Canonical events may be delivered to observers as a stream:
 Observers must:
 
 * reorder by `canonical_sequence`
-* discard duplicates
+* discard identical duplicates, detect conflicts and recover gaps
 
 ---
 
@@ -200,7 +204,7 @@ Observers:
 
 This ensures:
 
-> all observers converge on the same world
+> observers converge on equivalent derived canonical state given trusted reachable authority, eventual delivery and complete compatible dependencies
 
 ---
 
