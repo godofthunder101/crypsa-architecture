@@ -127,7 +127,10 @@ If you are reading the specs for the first time:
 7. `CrypSA_Identity_Model.md`
    → Defines identity, minting, and lifecycle
 
-8. `CrypSA_Transport_Model.md`
+8. [Genome Model](CrypSA_Genome_Model.md) and [Genesis Model](CrypSA_Genesis_Model.md)
+   → Define immutable structural definitions and reconstruction context
+
+9. `CrypSA_Transport_Model.md`
    → Defines observer ↔ validator communication
 
 ---
