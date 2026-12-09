@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Regression fixtures
+        run: python3 scripts/test_link_audit.py
       - name: Inventory links
         run: python3 scripts/link_audit.py HEAD > link-audit.json
       - name: Print findings
