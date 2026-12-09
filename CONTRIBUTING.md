@@ -115,50 +115,15 @@ unless clearly scoped
 
 ### Core Authority Concept
 
-> The validator defines what becomes canonical.
+> The validator exercises acceptance authority through atomic commit.
 
 ---
 
-## 🔐 Canonical Phrasing Rules
+## Contract and terminology rules
 
-The following phrases are **canonical** and must be used exactly as written.
+Follow the [candidate amendments](spec/CrypSA_Contract_Amendments_v0.1.md) and detailed specification. Preserve meaning rather than requiring verbatim legacy phrases. Validation determines eligibility; atomic acceptance commits resolved consequences, sequence and terminal outcome. Canonical history records evolution within immutable genesis and historical semantics. Derived canonical state is reconstructable and not independently authoritative. Other state categories need not be replay-derived. Lenses are not access control.
 
-Do not rephrase, simplify, substitute, or partially restate these phrases.
-
-If a sentence expresses one of these concepts, it must use the canonical phrasing exactly.  
-Near matches are not acceptable.
-
-These phrases are enforced by documentation linting and must not be altered.
-
----
-
-### Validator Authority
-
-> The validator defines what becomes canonical.
-
----
-
-### Event Lifecycle
-
-> If accepted, an event becomes canonical and is appended to canonical event history.
-
----
-
-### Source of Truth
-
-> Canonical event history is the source of truth.
-
----
-
-### Derived State
-
-> Derived canonical state is a projection of canonical event history. It is not the source of truth.
-
----
-
-These phrases define the core model.
-
-They must remain identical across all documentation.
+The structural documentation gate detects selected terminology regressions and simple broken links; semantic review remains mandatory. Research and teaching examples do not override the specification.
 
 ---
 
@@ -282,15 +247,14 @@ Before submitting any change, contributors should run:
 
 This ensures:
 
-* terminology consistency
-* canonical phrasing correctness
-* architectural boundary integrity
+* selected terminology and link checks
+* manual semantic review of architectural boundaries
 
 The repository also enforces a strict docs gate in CI.
 
 Pull requests that introduce banned terminology drift or non-canonical phrasing in changed documentation may fail automatically.
 
-The strict docs gate may print exact replacement suggestions for non-canonical phrasing. Apply those suggestions directly unless a broader wording change is required.
+Investigate each gate finding in context; passing the gate does not establish semantic correctness. Run `python3 scripts/test_docs_gate.py` and `bash scripts/docs_gate.sh origin/main` from the repository root.
 
 ---
 
