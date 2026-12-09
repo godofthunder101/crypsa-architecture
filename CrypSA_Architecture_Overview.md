@@ -21,7 +21,7 @@ This document provides a high-level structural overview.
 
 For strict separation of responsibilities, see:
 
-→ `CrypSA_Boundary_Definitions.md`
+→ `architecture/CrypSA_Boundary_Definitions.md`
 
 If there is any conflict:
 
@@ -56,18 +56,18 @@ These responsibilities are implemented across:
 
 Observers:
 
-* simulate the world locally
-* generate candidate events
-* maintain local prediction
+* may simulate the world locally
+* may generate candidate events
+* may maintain local prediction
 * reconcile with canonical updates
 
-They are responsible for local simulation and experience.
+Read-only observers are valid; simulation and experience are optional.
 
 Observers do **not define truth**.
 
 For the boundary between observers and the validator, see:
 
-→ `CrypSA_Boundary_Definitions.md`
+→ `architecture/CrypSA_Boundary_Definitions.md`
 
 ---
 
@@ -99,11 +99,11 @@ Its responsibilities do not change based on deployment.
 
 ### Server (Deployment Term)
 
-A server is a deployment of a validator that runs remotely.
+A server is deployment infrastructure that may host a validator or other services.
 
 It is an infrastructure term, not an authority role.
 
-Not all validators are servers, but all servers host a validator.
+Validator is a logical role independent of server deployment.
 
 ---
 
@@ -120,7 +120,7 @@ They reshape data for downstream systems.
 
 For strict responsibility boundaries between adapters and lenses, see:
 
-→ `CrypSA_Boundary_Definitions.md`
+→ `architecture/CrypSA_Boundary_Definitions.md`
 
 ---
 
@@ -138,7 +138,7 @@ They interpret data for observer experience.
 
 For strict responsibility boundaries between lenses and adapters, see:
 
-→ `CrypSA_Boundary_Definitions.md`
+→ `architecture/CrypSA_Boundary_Definitions.md`
 
 ---
 
@@ -185,7 +185,7 @@ These boundaries prevent:
 
 For formal definitions of these boundaries, see:
 
-→ `CrypSA_Boundary_Definitions.md`
+→ `architecture/CrypSA_Boundary_Definitions.md`
 
 ---
 
@@ -208,7 +208,7 @@ CrypSA separates them to:
 
 For how this architecture affects infrastructure design, see:
 
-→ `CrypSA_Infrastructure_Implications.md`
+→ `architecture/CrypSA_Infrastructure_Implications.md`
 
 ---
 
@@ -217,7 +217,7 @@ For how this architecture affects infrastructure design, see:
 ```mermaid
 flowchart LR
 
-A["Canonical Event History"] --> B["Derived Canonical State"]
+A["Genesis + History + Historical Semantics"] --> B["Derived Canonical State"]
 B --> C["Adapters"]
 C --> D["Lenses"]
 D --> E["UI / Experience"]
@@ -234,7 +234,8 @@ A["User Action"] --> B["Invariant Boundary"]
 B -->|Remains Local| C["Local Result"]
 B -->|Crosses Boundary| D["Candidate Event"]
 D --> E["Validator"]
-E -->|Accepted| F["Canonical Event History"]
+E -->|Eligible| T["Atomic Acceptance"]
+T -->|Committed| F["Canonical Event History"]
 E -->|Rejected| G["Reconciliation"]
 ```
 
@@ -248,13 +249,13 @@ CrypSA separates:
   from
 * **how it is interpreted and experienced**
 
-Truth is established through validation and recorded in canonical event history.
+Resolved consequences enter canonical history through atomic acceptance.
 
 Derived canonical state is reconstructed via replay.
 
 Derived canonical state is not a source of truth.
 
-> Derived canonical state is a projection of canonical event history.
+> Derived canonical state is reconstructed from genesis, history and historical dependencies.
 
 Everything else builds on that.
 
