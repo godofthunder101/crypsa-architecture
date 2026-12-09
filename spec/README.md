@@ -42,15 +42,15 @@ They do **not** define full production systems.
 
 ## ⚙️ Core Runtime Principle
 
-> Canonical event history is the source of truth.  
-> Derived canonical state is a projection of canonical event history. It is not the source of truth.
+> Canonical history is the authoritative record of evolution within immutable genesis and historical semantics.  
+> Derived canonical state is reconstructed from genesis, history and required historical dependencies. It is not the source of truth.
 
 At runtime:
 
 * observers propose candidate events
 * the validator evaluates them
 * accepted events are appended to canonical event history
-* derived canonical state is reconstructed by deterministic replay of canonical event history
+* derived canonical state is reconstructed by deterministic replay using genesis, canonical history and historical dependencies
 
 This model applies regardless of validator deployment:
 
@@ -156,7 +156,7 @@ All documents in this folder must:
 
 If ambiguity exists:
 
-> the Runtime Model defines authoritative runtime behavior
+> resolve contradictions explicitly against the approved contract amendments; do not silently choose conflicting behavior
 
 ---
 
@@ -257,3 +257,5 @@ The `spec/` folder defines the authoritative runtime behavior of CrypSA—how ev
 * [Snapshot Model](CrypSA_Snapshot_Model.md)
 * [Versioning](CrypSA_Spec_Version.md)
 * [Portability Model](CrypSA_Portability_Model.md)
+
+* [Conformance traceability](conformance/SPEC01J7_Traceability.md)
