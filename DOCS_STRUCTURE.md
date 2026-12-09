@@ -45,9 +45,9 @@ These documents define:
 
 Core truths:
 
-* canonical event history is the source of truth
-* the validator defines what becomes canonical
-* derived canonical state is reconstructed via replay of canonical event history
+* canonical history records evolution within immutable genesis and historical semantics
+* the validator exercises acceptance authority through atomic commit
+* derived canonical state is reconstructed from genesis, history and historical dependencies
 
 ---
 
@@ -124,7 +124,7 @@ If multiple documents appear to describe the same concept, the following precede
 
 > In case of conflict, higher-authority documents override lower-authority ones and define the correct interpretation.
 
-Supporting and exploratory documents must not be treated as authoritative definitions of CrypSA behavior.
+Supporting, research and exploratory documents must not be treated as authoritative definitions of CrypSA behavior. On this candidate branch, [approved contract amendments](spec/CrypSA_Contract_Amendments_v0.1.md) govern conflicting legacy wording. Maturity is separate from authority.
 
 ---
 
