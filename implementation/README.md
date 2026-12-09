@@ -28,7 +28,7 @@ These documents describe:
 
 👉 Implementation exists to **prove the CrypSA runtime model through executable systems**.
 
-Implementation must treat the validator as the component that defines what becomes canonical.
+Implementation must preserve validator acceptance authority through atomic commit.
 
 ---
 
@@ -36,7 +36,7 @@ Implementation must treat the validator as the component that defines what becom
 
 The recommended starting point is:
 
-👉 `CrypSA_Minimal_Runtime_Walkthrough.md`
+First complete [candidate specification review](../spec/README.md), SPEC02 and DESIGN01. Then consult the [minimal runtime walkthrough](CrypSA_Minimal_Runtime_Walkthrough.md).
 
 This document defines:
 
@@ -81,7 +81,7 @@ They must not be treated as:
 
 Implementation must not treat derived state or local simulation as authoritative.
 
-Canonical event history remains the sole source of truth.
+Canonical history records evolution within immutable genesis and historical semantics.
 
 Examples and code patterns are illustrative and must not be treated as normative or complete implementations.
 
@@ -129,7 +129,7 @@ Documents in this folder must not:
 
 If a conflict exists:
 
-> the spec and architecture always take precedence
+> the specification governs behavior, architecture governs structure, and approved candidate amendments govern conflicting legacy wording
 
 ---
 
@@ -152,3 +152,7 @@ Implementation documents must not become authoritative definitions.
 ## One Sentence Summary
 
 This folder provides practical guidance for proving and building CrypSA systems, while authoritative behavior and structure are defined in the specification and architecture layers.
+
+## Candidate evidence boundary
+
+See [approved amendments](../spec/CrypSA_Contract_Amendments_v0.1.md) and [conformance traceability](../spec/conformance/SPEC01J7_Traceability.md). The teaching code is preserved, not the reference runtime. Earlier static research identified shallow nested immutability, permissive payload handling, simplified identity and persistence, and missing durable atomic acceptance evidence. These are static findings, not newly executed failures. Preserve useful fixture-driven scenarios, explicit intent boundaries, headless tests and read-only adapters; independently verify their successors. No runtime conformance, performance advantage or maturity promotion follows from documentation checks. DEV01 starts with a separate volatile headless grid runtime; durability and networking follow in DEV03 and DEV04.
