@@ -27,7 +27,7 @@ If there is any conflict, **the spec takes precedence**.
 
 ## Core Principle
 
-> The validator defines canonical truth, regardless of where it runs.
+> The validator is the acceptance authority, regardless of where it runs.
 
 Validation determines:
 
@@ -53,7 +53,7 @@ It is responsible for:
 
 The validator is **not defined by being a server**.
 
-A server is a deployment of a validator, not the source of authority itself.
+A server is deployment infrastructure and may host a validator or other services.
 
 ---
 
@@ -158,7 +158,7 @@ These deployment models are not separate architectures.
 
 They are different **configurations of the same architecture**.
 
-A system may transition between them:
+A system may transition between them only through controlled exclusive authority handover; live transfer is deferred. Reconstruction alone does not confer authority:
 
 ```text id="7m2d1k"
 Local → Host-Based → Dedicated Remote
@@ -193,7 +193,7 @@ What does not change is:
 
 ## Observer Relationship
 
-Observers always:
+Interactive observers may:
 
 * simulate locally
 * propose candidate events
@@ -202,7 +202,7 @@ Observers always:
 Regardless of deployment:
 
 * observers do not define truth
-* validation defines truth
+* atomic acceptance establishes canonical records
 
 ---
 
@@ -226,7 +226,7 @@ Where each step:
 
 * preserves the same validation model
 * preserves canonical event history behavior
-* requires only deployment changes, not system redesign
+* preserves canonical contracts but may require operational, security and transport changes
 
 See:
 
@@ -252,5 +252,5 @@ CrypSA supports multiple validator deployment models:
 
 These models differ in deployment, not in behavior.
 
-> Validation defines canonical truth.
+> Atomic acceptance establishes canonical records.
 > Deployment defines where validation runs.
