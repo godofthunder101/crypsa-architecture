@@ -1,0 +1,8 @@
+# Evidence and experimental register
+Evidence levels: E0 hypothesis, E1 documented, E2 static source inspection, E3 executed verification, E4 independent reproduction. Current research E0–E2 only.
+Sources: spec/CrypSA_Spec_Status.md; implementation/minimal_validator/CrypSA_Validator_Runtime_Invariants.md (20 invariants); implementation/minimal_validator/CrypSA_Validator_Runtime_Test_Plan.md (25 scenarios including faults). Existing plans are not executed evidence.
+Additional tests: bypass attempts; repeated identical validation; nested historical immutability; session independence; local/remote parity with controlled ordering/metadata; headless validator; atomic multi-object rejection; crash after commit before acknowledgement; reordered delivery; missing dependency failure. Include double-spend, actor spoof, altered payload with reused ID, unknown event/rule, invalid numeric, missing sequence and snapshot mismatch.
+Hypotheses (all unverified):
+H01 independent replay equivalence; H02 verification cheaper than simulation; H03 lower bandwidth for discrete interactions; H04 multi-engine canonical convergence; H05 replacement runtime preservation; H06 responsive prediction under latency/rejection; H07 historical definition compatibility; H08 human/AI authority parity; H09 manageable history growth; H10 maintainability benefit.
+Evidence record: requirement ID, pinned specification and implementation commits, environment, fixture digest, expected/actual result, status, reproducible command. No fabricated PASS records.
+Limitations: incomplete commit history, partial prototype inspection, no test execution, no benchmarks, initial external literature only, no novelty or production claims.
