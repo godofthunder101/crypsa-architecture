@@ -1,210 +1,36 @@
 # CrypSA Truth vs State
 
-This document defines the distinction between **truth** and **state** in CrypSA.
+## Authority and purpose
 
-This is a **core architectural concept** and must not be reinterpreted or weakened.
+This normative specification distinguishes the authoritative record from its projections. Read with [approved contract amendments](CrypSA_Contract_Amendments_v0.1.md).
 
----
+## Core principle
 
-## 📜 Authority Level
-
-This document is part of `/spec` and is **authoritative**.
-
-If any other document implies that state is authoritative, this document takes precedence.
-
----
-
-## Purpose
-
-This document defines:
-
-* what constitutes **truth** in CrypSA
-* what constitutes **state**
-* how state is derived
-* why state is not authoritative
-
----
-
-## Defines
-
-* truth
-* canonical event history
-* state
-* derived canonical state
-* authority boundaries between truth and state
-
----
-
-## Does Not Define
-
-* how state is stored
-* how state is optimized (snapshots, caching, etc.)
-* how state is presented
-* implementation strategies for replay
-
----
-
-## Core Principle
-
-> Canonical event history is the source of truth.  
-> All state, including derived canonical state, is a product of replay and is not itself authoritative.
-
----
+Canonical event history is the authoritative record of universe evolution within immutable genesis and preserved historical semantics. Derived canonical state is a projection, not an independent source of truth.
 
 ## Truth
 
-In CrypSA, **truth is defined exclusively as canonical event history**.
-
-Truth has the following properties:
-
-* append-only
-* validator-defined
-* globally consistent (within the system context)
-* replayable
-* authoritative
-
-Truth is **not**:
-
-* a snapshot
-* a materialized state
-* a database row set
-* a cached structure
-
-Truth exists only as:
-
-👉 **the ordered sequence of canonical events**
-
----
+Accepted canonical records MUST be immutable, append-only and ordered by canonical_sequence within their universe. The validator is the acceptance authority; successful validation alone does not establish truth. Atomic acceptance establishes the record. Storage technology does not confer authority.
 
 ## State
 
-**State is a derived construct.**
+Only derived canonical state MUST be deterministically reconstructable from genesis, ordered history and required historical dependencies. Observer-local simulation, speculative predictions, interpreted state, presentation state and operational state need not be replay-derived. None may independently establish canonical consequences.
 
-State is produced by:
+Derived canonical state MAY be materialized, cached or discarded and reconstructed when required dependencies are available. Recovery is conditional on availability and integrity of those dependencies. Operational state, including the submission outcome ledger, may require independent persistence.
 
-👉 replaying canonical event history
+## Authority boundary
 
-State has the following properties:
+Candidate intent → validation → eligible resolved consequence → atomic acceptance → canonical record → replay. Failed commit does not establish an accepted event. Rejection does not alter canonical history. Observers, adapters and lenses MUST NOT bypass acceptance.
 
-* derived
-* reconstructable
-* discardable
-* environment-dependent (e.g. observer context, lenses)
-* non-authoritative
+## Common misinterpretations
 
-State may exist in many forms:
+* A database projection or snapshot is not authoritative merely because it is stored.
+* Local or predicted state may diverge; equivalent canonical reconstruction at the same history boundary must agree.
+* Replaying history does not repeat historical eligibility validation against current rules.
 
-* in-memory structures
-* cached results
-* database materializations
-* UI representations
+## Related documents
 
-None of these forms are truth.
-
----
-
-## Derived Canonical State
-
-Derived canonical state refers to:
-
-👉 the state produced by replaying canonical event history under canonical conditions
-
-This form of state is:
-
-* consistent with canonical history
-* useful for system operation
-* often treated as the “current state” of the system
-
-However:
-
-> Derived canonical state is still not truth.
-
-It is:
-
-* a **projection of truth**
-* not the source of truth itself
-
----
-
-## Why State Is Not Truth
-
-State is not authoritative because:
-
-1. **It is derived**
-   * It depends on replay of canonical history
-
-2. **It can be reconstructed**
-   * Given canonical event history, state can be rebuilt
-
-3. **It can diverge**
-   * Different observers may hold different local state during reconciliation
-
-4. **It is replaceable**
-   * State can be discarded and recomputed without loss of truth
-
----
-
-## Authority Boundary
-
-The authority boundary in CrypSA is:
-
-* **Before validation → not truth**
-* **After validation → canonical event history (truth)**
-* **After replay → state (derived, non-authoritative)**
-
----
-
-## Common Misinterpretations
-
-### ❌ “Canonical state is truth”
-
-Incorrect.
-
-There is no state representation that is inherently authoritative.
-
-Only canonical event history is authoritative.
-
----
-
-### ❌ “The database state is truth”
-
-Incorrect.
-
-A database is a storage mechanism for:
-
-* derived state
-* cached projections
-* or canonical history
-
-Only canonical history stored within it represents truth.
-
----
-
-### ❌ “The latest state is truth”
-
-Incorrect.
-
-The latest state is:
-
-* a **current projection**
-* not a **source of authority**
-
----
-
-## Implications
-
-This distinction ensures that:
-
-* systems remain replayable
-* recovery is always possible
-* observers can reconcile safely
-* architecture does not depend on fragile state synchronization
-
----
-
-## Related Documents
-
-* `CrypSA_Event_Model.md`
-* `CrypSA_Validation_Model.md`
-* `CrypSA_Replay_Model.md`
-* `CrypSA_State_Model.md`
+* [Event Model](CrypSA_Event_Model.md)
+* [Validation Model](CrypSA_Validation_Model.md)
+* [Replay Model](CrypSA_Replay_Model.md)
+* [State Model](../architecture/CrypSA_State_Model.md)
