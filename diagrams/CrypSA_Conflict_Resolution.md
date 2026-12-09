@@ -13,7 +13,7 @@ Examples of conflict scope include:
 
 In CrypSA v0.1:
 
-> the first valid event within the conflict scope is accepted
+> acceptance is serialized against consistent context; compatible actions may both succeed
 
 For the authoritative conceptual flow of the system, see:
 
@@ -31,18 +31,18 @@ For the authoritative conceptual flow of the system, see:
 ```mermaid
 flowchart TD
 
-A[Observer A submits candidate event] --> C[Validator evaluates conflict scope]
+A[Observer A submits candidate event] --> C[Validator derives complete read and write dependencies]
 B[Observer B submits candidate event] --> C
 
-C --> D[Evaluate against canonical event history]
+C --> D[Evaluate against consistent canonical context]
 
 D --> E[Validate candidate event]
 
-E -->|Valid and first| G[Accept event]
+E -->|Eligible| G[Resolve consequences]
 E -->|Invalid| R1[Reject event]
 
-G --> H[Assign canonical_sequence]
-H --> I[Append to canonical event history]
+G --> H[Atomic commit of event, sequence and outcome]
+H --> I[Canonical event history]
 I --> J[Observers receive canonical update]
 
 J --> K[Observers reconcile]
@@ -73,17 +73,17 @@ The validator evaluates events against canonical event history at the moment of 
 
 This ensures:
 
-* no two conflicting events are accepted for the same scope
+* incompatible consequences cannot both commit; compatible actions in the same scope may succeed
 * validation is based on a stable and ordered history defined by `canonical_sequence`
 
 ---
 
-### 3. One Event Is Accepted
+### 3. Eligible Events Are Accepted
 
 In v0.1:
 
-* the first valid event within the scope is accepted
-* acceptance is determined by validation order recorded via `canonical_sequence`
+* each action is evaluated against the context established by earlier commits
+* acceptance order is recorded via contiguous `canonical_sequence`
 * later conflicting events are rejected
 
 ---
@@ -98,7 +98,7 @@ Rejected events may fail because:
 
 Typical results include:
 
-* `conflict_lost` (another event already resolved the conflict scope)
+* `conflict_lost` (only when defined conflict evidence exists)
 * `precondition_failed`
 
 ---
@@ -109,7 +109,7 @@ After the canonical event is accepted:
 
 * observers receive the update
 * local predictions are confirmed or corrected
-* all observers converge to derived canonical state
+* observers converge under reachable trusted authority, eventual delivery and complete compatible dependencies
 
 ---
 
@@ -135,4 +135,4 @@ This diagram maps to:
 
 ## One Sentence Summary
 
-When multiple observers submit conflicting actions, the validator evaluates them against canonical event history, assigns ordering via `canonical_sequence`, accepts one valid event within the conflict scope, rejects the others, and observers reconcile to the resulting derived canonical state.
+When multiple observers submit conflicting actions, the validator evaluates them against canonical event history, assigns ordering via `canonical_sequence`, commits eligible actions and rejects incompatible actions whose constraints fail, and observers reconcile to the resulting derived canonical state.
