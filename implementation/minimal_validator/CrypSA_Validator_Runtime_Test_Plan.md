@@ -29,7 +29,7 @@ This is not a generic test plan.
 
 It is a **runtime correctness test plan**, directly derived from:
 
-* Validator_Runtime_Invariants.md
+* [Runtime invariants](CrypSA_Validator_Runtime_Invariants.md)
 * CrypSA runtime model
 
 ---
@@ -147,7 +147,7 @@ Submit event A
 Submit event B
 
 Expect:
-A.sequence < B.sequence
+B.sequence = A.sequence + 1
 ```
 
 ---
@@ -169,7 +169,7 @@ all canonical_sequence values are unique
 Submit N events
 
 Ensure:
-sequence[i] < sequence[i+1] for all i
+sequence[i+1] = sequence[i] + 1 for all i
 ```
 
 ---
@@ -198,7 +198,7 @@ result is identical both times
 ### Test: Duplicate Does Not Advance Sequence
 
 ```text
-Submit event X → accepted (sequence 1)
+Submit event X → accepted (sequence N)
 Submit event X again
 
 Expect:
@@ -218,10 +218,10 @@ Ensure derived state is correct and non-authoritative.
 ### Test: Event Updates Derived State
 
 ```text
-Submit event create_object(id=A)
+Submit authorized claim_tile(tile_1) by actor A after bootstrap
 
 Expect:
-derivedState.objects[A] exists
+derived tile_1 owner = A
 ```
 
 ---
@@ -254,7 +254,7 @@ Run events A, B, C
 
 Capture runtime state
 
-Replay from empty history
+Replay from immutable genesis and complete ordered history using historical dependencies
 
 Expect:
 replay state == runtime state
@@ -312,7 +312,7 @@ canonical history still exists and is used
 
 ### Goal
 
-Ensure only one event wins within a conflict scope.
+Ensure incompatible consequences cannot both commit; compatible same-scope actions may both succeed.
 
 ---
 
@@ -353,10 +353,10 @@ Ensure ordering is not dependent on delivery.
 ### Test: Out-of-Order Submission
 
 ```text
-Submit events in reverse order
+Deliver committed records N+1 then N to an observer
 
 Expect:
-canonical_sequence still defines correct order
+N+1 is not applied across a gap; recover N and apply in sequence order
 ```
 
 ---
@@ -496,3 +496,20 @@ This test plan translates CrypSA runtime invariants into concrete test cases tha
 ## One Sentence Summary
 
 The Validator Runtime Test Plan ensures that canonical event history, validation, ordering, replay, and reconciliation all behave deterministically and correctly under real runtime conditions.
+
+## Staged conformance and additional mandatory scenarios
+
+The [traceability register](../../spec/conformance/SPEC01J7_Traceability.md) governs scenario coverage alongside the [approved amendments](../../spec/CrypSA_Contract_Amendments_v0.1.md). This plan is not evidence of execution. The earlier category order is illustrative; the approved DEV01–DEV08 stage order takes precedence.
+
+| Stage | Required additional checks |
+|---|---|
+| DEV01 | Wrong universe, forged actor, unauthorized outcome lookup, changed-content retry, omitted mandatory precondition, deep nested mutation, bootstrap closure, contiguous sequence across rejection, independent expected tile ownership, replay equivalence, no privileged bypass |
+| DEV02 | Concurrent identical and changed-content retries, compatible same-scope actions, double spend, overlapping dependencies, atomic multi-effect failure, dependent prediction rejection |
+| DEV03 | Crash before/during/after commit, lost acknowledgement, durable rejection retry, stale projection blocking, corruption fail closed, rollback sequence continuity |
+| DEV04 | Reverse canonical delivery, duplicate/conflicting record detection, gaps, outcome/event arrival permutations, reconnect pending outcomes, read-only observer, local/remote equivalence |
+| DEV05 | Every small-fixture snapshot boundary, wrong universe/prefix, corrupt or incorrectly derived snapshot, fallback, full replay equality |
+| DEV06 | Semantic action discovery, human/AI parity, inspection without mutation bypass, evidence replay |
+| DEV07 | Lifetime identity uniqueness, tombstones, immutable nested genome definitions, unsupported historical semantics |
+| DEV08 | Independent implementation equivalence, package dependency integrity, reconstruction versus authorized continuation |
+
+Each executable case must record requirement/scenario IDs, pinned spec and implementation, environment, fixture digest, independently specified expected result, actual result and PASS/FAIL/BLOCKED. Preserve failure evidence. Compare normalized semantic state, not memory layout. Rejection tests must assert the intended reason and unchanged history, not merely a nonzero exit. Fault injection must be isolated from production authority. A documentation gate pass is not runtime conformance.
