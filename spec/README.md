@@ -1,5 +1,7 @@
 # CrypSA Specification (v0.1)
 
+**Candidate review branch:** [Approved contract amendments](CrypSA_Contract_Amendments_v0.1.md) take precedence over conflicting legacy wording on this branch pending document alignment. Not released.
+
 This folder contains the **authoritative runtime specifications** for CrypSA.
 
 These documents define how the system behaves at runtime.
@@ -104,7 +106,7 @@ They must **not redefine or override them**.
 
 If you are reading the specs for the first time:
 
-1. `CrypSA_Runtime_Model.md`
+1. `CrypSA_Runtime_Spec_v0.1.md`
    → Defines the overall runtime loop and system contract
 
 2. `CrypSA_Event_Model.md`
@@ -236,9 +238,9 @@ Suggested reading flow:
 
 These specifications are:
 
-* stable for v0.1
-* sufficient for implementation
-* expected to evolve in future versions
+* Defined or Draft as recorded in [Spec Status](CrypSA_Spec_Status.md)
+* pending formal contracts and implementation verification
+* not promoted to Stable by this amendment
 
 ---
 
