@@ -45,7 +45,7 @@ Can be implemented and verified against expected runtime behavior.
 
 ### Stable
 
-Considered reliable for production use.
+Sufficient implementation and verification evidence for the declared scope; not an automatic production-readiness claim.
 
 * unlikely to change significantly
 * suitable as a long-term system contract
@@ -68,7 +68,7 @@ Considered reliable for production use.
 | Transport Model   | Draft    |
 
 ---
-Transport Model is non-authoritative for canonical behavior and describes optional communication mechanisms.
+Transport Model is provisional within its communication scope and cannot override canonical semantics.
 ---
 
 ---
@@ -90,6 +90,10 @@ Status reflects **maturity**, not authority.
 > A Draft spec is still authoritative within its scope, but may change.
 
 ---
+
+## Candidate amendment status
+
+[Approved contract amendments](CrypSA_Contract_Amendments_v0.1.md) govern the candidate branch. Existing maturity labels are retained pending alignment and evidence review; no promotion is implied. Testable requires explicit verification criteria. Stable requires sufficient implementation and verification evidence for its declared scope.
 
 ## Current Focus
 
