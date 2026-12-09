@@ -61,7 +61,7 @@ The validator remains the same role throughout.
 
 ### 2. Resilience
 
-If validation can run locally, the system is less fragile under:
+For an independently authorized local universe, local validation may reduce dependence on connectivity. A disconnected shared-world observer cannot accept writes independently. Potential benefits concern:
 
 * network interruptions
 * offline scenarios
@@ -87,9 +87,9 @@ A local validator allows developers to:
 
 Design the system so that:
 
-* observers propose candidate events
+* interactive observers may propose candidate events
 * a validator evaluates them
-* canonical event history is updated only through validation
+* canonical event history is extended only through atomic acceptance
 
 The invariant boundary must remain explicit, even in local execution.
 
@@ -114,7 +114,7 @@ It is a valid CrypSA deployment.
 Even in a local-only implementation:
 
 * local simulation must not directly define truth
-* canonical event history must remain the source of truth
+* canonical history records evolution within immutable genesis and historical semantics
 * canonical event history must never be directly mutated by local simulation
 * derived canonical state must remain deterministically reconstructable by replay
 
@@ -139,7 +139,7 @@ The truth model does not.
 A system is following the local-first CrypSA pattern only if these remain stable across deployment stages:
 
 * candidate events are always validated
-* canonical event history is always the source of truth
+* canonical history records evolution within immutable genesis and historical semantics
 * canonical event history remains ordered via canonical_sequence
 * observers always reconcile to canonical outcomes
 * replay remains deterministic
@@ -155,7 +155,7 @@ These things may change as the system grows:
 * networking transport
 * event distribution mechanisms
 * snapshot delivery
-* authentication and security layers
+* authentication mechanisms (verified principal binding and authorization are mandatory from DEV01)
 * infrastructure scaling strategy
 
 These are deployment concerns, not architectural changes.
@@ -168,7 +168,7 @@ These are deployment concerns, not architectural changes.
 
 * observer and validator in one app
 * local canonical event history
-* replay and snapshots tested locally
+* replay tested locally; snapshots follow in DEV05
 
 ---
 
@@ -204,7 +204,7 @@ All changes to shared or canonical state must be represented as candidate events
 
 ### 3. Reconstruct from canonical event history even in local mode
 
-Replay must be deterministic and based on canonical event history ordered by canonical_sequence.
+Replay must use immutable genesis, contiguous canonical history and preserved historical dependencies.
 
 ---
 
@@ -291,7 +291,7 @@ In a local-first system:
 
 * the validator may run in the same process as the observer
 * the invariant boundary remains explicit
-* canonical event history is still produced through validation
+* canonical event history is still extended through atomic acceptance
 
 As the system evolves:
 
@@ -326,10 +326,14 @@ By preserving:
 * deterministic replay
 * validator authority
 
-from the beginning, the system can scale from local execution to distributed deployment without requiring structural changes.
+from the beginning, the system can progress toward remote deployment while preserving its logical contracts; scalability and distributed authority are not established.
 
 ---
 
 ## One Sentence Summary
 
 A local-first CrypSA system starts with a local validator while preserving the full validator boundary, allowing the architecture to scale from offline or single-observer use to host-based or remote deployment without changing how canonical truth and canonical ordering are defined.
+
+## Staged profile boundary
+
+Follow [approved amendments](../spec/CrypSA_Contract_Amendments_v0.1.md). DEV01 is volatile, DEV02 adds conflicts and prediction, DEV03 demonstrates durability, DEV04 introduces transport, DEV05 snapshots. No local shortcut may bypass mandatory invariants or principal/content binding. Migration of an existing universe requires exclusive authority handover and operational ledger continuity.
