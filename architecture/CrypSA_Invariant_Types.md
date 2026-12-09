@@ -38,7 +38,7 @@ This document exists to:
 
 ## What Is an Invariant
 
-An invariant is a rule that must hold for an event to become canonical.
+An invariant is a property that must hold within its declared scope, including acceptance, storage and reconstruction.
 
 In CrypSA:
 
@@ -52,7 +52,7 @@ They are enforced at the **invariant boundary** during validation.
 
 > Invariants do not describe the system — they constrain what can become canonical.
 
-Invariants operate exclusively at the invariant boundary.
+Domain eligibility is checked at the invariant boundary; architectural invariants also require storage, authority and replay enforcement.
 
 ---
 
@@ -63,7 +63,7 @@ CrypSA defines two primary categories of invariants:
 1. Architectural Invariants  
 2. System Invariants  
 
-These invariants are enforced through validation rules.
+These invariants are enforced through validation rules and architectural mechanisms.
 
 ---
 
@@ -79,7 +79,7 @@ They define the fundamental structure of the system.
 
 * canonical event history is append-only  
 * the validator defines what becomes canonical  
-* state is derived from canonical event history  
+* derived canonical state is reconstructed from genesis, history and historical dependencies  
 * replay must produce consistent results  
 
 ---
@@ -165,7 +165,7 @@ They are the operational enforcement of invariants.
 
 Validation rules:
 
-* determine whether a candidate event is accepted or rejected  
+* determine eligibility and resolved consequences before atomic acceptance  
 * enforce invariants at runtime  
 
 ---
@@ -194,7 +194,7 @@ Validation Rules (Enforcement)
 
 ## The Invariant Boundary
 
-All invariants are enforced at:
+Candidate eligibility invariants are checked at:
 
 👉 the **invariant boundary**
 
@@ -252,7 +252,7 @@ Incorrect.
 
 Not all rules belong at the invariant boundary.
 
-Only rules that affect whether an event can become canonical are invariants.
+Architectural invariants also constrain committed history, recovery and replay.
 
 ---
 
