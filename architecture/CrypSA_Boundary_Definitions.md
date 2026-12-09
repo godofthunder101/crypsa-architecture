@@ -82,7 +82,7 @@ A lens does not:
 
 * alter canonical structure
 * define canonical truth
-* perform validation
+* perform canonical validation or provide confidentiality
 
 ---
 
@@ -99,10 +99,10 @@ A lens does not:
 
 An **observer**:
 
-* performs local simulation
-* produces prediction
-* handles UI and experience
-* proposes candidate events
+* may perform local simulation
+* may produce prediction
+* may handle UI and experience
+* may propose candidate events; read-only observers are valid
 
 An observer:
 
@@ -129,18 +129,18 @@ The **validator**:
 The validator:
 
 * defines what becomes canonical
-* operates as the authority of truth
+* acts as acceptance authority through atomic commit
 
 The validator does not:
 
-* simulate the world
+* need to simulate the full world; trusted simulation evidence may be required
 * provide observer experience
 
 ---
 
 ### Boundary Summary
 
-> Observers simulate.  
+> Observers may simulate.  
 > The validator defines what becomes canonical.
 
 ---
@@ -151,8 +151,8 @@ The validator does not:
 
 Canonical state is:
 
-* derived from canonical event history
-* authoritative
+* derived from genesis, canonical history and historical dependencies
+* non-authoritative as an independent record
 * consistent across observers
 * reconstructable via replay
 
@@ -182,8 +182,7 @@ Local state:
 
 ### Boundary Summary
 
-> Canonical state is authoritative.  
-> Local state is predictive.
+> Canonical state is reconstructable. Local state may be experiential, predictive or presentational.
 
 ---
 
@@ -225,15 +224,14 @@ Simulation:
 Validation:
 
 * occurs in the validator
-* determines canonical truth
+* determines eligibility and resolved consequences before atomic acceptance
 * enforces invariants and rules
 
 ---
 
 ### Boundary Summary
 
-> Simulation proposes.  
-> Validation decides.
+> Simulation may inform intent. Validation determines eligibility; atomic acceptance commits consequences.
 
 ---
 
