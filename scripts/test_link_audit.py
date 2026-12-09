@@ -18,7 +18,7 @@ class LinkAuditTests(unittest.TestCase):
             git("config", "user.email", "fixture@example.invalid")
             for name, body in {
                 "README.md": "[ok](docs/a.md)\n[dir](docs/)\n[root](/docs/a.md)\n[space](docs/a%20b.md)\n[bad](docs/A.md)\n[anchor](#heading)\n[external](https://example.invalid)\n~~~\n[ignored](missing.md)\n~~~\n",
-                "docs/a.md": "[parent](../README.md)\n",
+                "docs/a.md": "[parent](../README.md)\n`../README.md`\n`./a.md`\n`../missing.md`\n# Heading\n[valid](#heading)\n[ref]: ../README.md\n",
                 "docs/a b.md": "",
                 "research/old.md": "[historical](missing.md)\n",
             }.items():
@@ -31,11 +31,13 @@ class LinkAuditTests(unittest.TestCase):
             run = subprocess.run(cmd, cwd=tmp, capture_output=True, text=True, check=True)
             report = json.loads(run.stdout)
             self.assertEqual(report["documents"], 4)
-            self.assertEqual(report["checked"], 7)
+            self.assertEqual(report["checked"], 8)
             self.assertEqual(report["external_unchecked"], 1)
             self.assertEqual(report["fragments_unchecked"], 0)
-            self.assertEqual(report["anchor_checked"], 1)
-            self.assertEqual(report["advisory"][0]["reason"], "approximate_anchor_unresolved")
+            self.assertEqual(report["anchor_checked"], 2)
+            self.assertEqual(report["reference_definitions"], 1)
+            self.assertEqual([(f["target"], f["reason"]) for f in report["advisory"]],
+                             [("#heading", "approximate_anchor_unresolved"), ("../missing.md", "informal_filename_unresolved")])
             self.assertEqual([(f["target"], f["category"]) for f in report["findings"]],
                              [("docs/A.md", "active"), ("missing.md", "historical")])
             strict = subprocess.run(cmd + ["--strict"], cwd=tmp, capture_output=True, text=True)
