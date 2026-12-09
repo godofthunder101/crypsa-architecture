@@ -43,12 +43,15 @@ end
 
 A --> B
 B --> C
-C --> D
+C --> Q[Candidate Intent]
+Q --> D
 
-D -->|Accepted| E
+D -->|Eligible| T[Atomic Acceptance]
+T --> E
 D -->|Rejected| A
 
 E --> F
+G[Genesis and Historical Semantics] --> F
 F --> A
 ````
 
@@ -61,8 +64,8 @@ F --> A
 The observer maintains:
 
 * observer local state
-* local simulation
-* predicted state
+* optional local simulation
+* optional predicted state
 
 These enable:
 
@@ -125,7 +128,7 @@ Observers update local state based on derived canonical state reconstructed from
 
 This ensures:
 
-> all observers converge toward canonical truth
+> observers converge on derived canonical state under stated delivery and reconstruction assumptions
 
 ---
 
