@@ -55,7 +55,7 @@ The goal of this repo is **architectural correctness**, not implementation compl
 👉 The `/spec` directory defines authoritative runtime behavior.
 
 * If any document appears inconsistent:
-  → the spec is correct
+  → report the contradiction; approved candidate amendments govern conflicting legacy wording
 * Architecture documents define structure
 * Implementation documents provide guidance
 
@@ -98,7 +98,7 @@ The validator is a **role**, not a location.
 > Canonical event history is the source of truth
 
 * it is append-only
-* all state is derived from it
+* derived canonical state is reconstructed from genesis, history and historical dependencies
 
 ---
 
@@ -123,8 +123,8 @@ Replay is a required mechanism.
 
 Observers:
 
-* perform local prediction
-* propose candidate events
+* may perform local prediction
+* may propose candidate events
 * reconcile to canonical state
 
 They do **not define truth**.
@@ -151,21 +151,19 @@ Flexibility is **intentional**, not a lack of definition.
 
 This repository is:
 
-* **architecturally complete**
-* **spec-complete**
-* **implementation-ready (with minimal validator as the first execution step)**
+* an architecture and specification candidate under review
+* supported by a teaching prototype, not a conformance implementation
+* pending formal schema decisions and executable runtime evidence
 
 The next step is:
 
-👉 building the minimal validator
+👉 complete candidate review, formalize contracts in SPEC02, then select implementation design
 
 ---
 
 ## Key Insight
 
-CrypSA does not synchronize state.
-
-> It synchronizes validated events.
+CrypSA distributes committed canonical events and may use verified snapshots for reconstruction.
 
 ---
 
