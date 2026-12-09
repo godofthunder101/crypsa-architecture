@@ -33,3 +33,37 @@ Read-only observers are valid. Interactive observers may predict and submit. App
 ## Isolation and replay
 
 Initial reference serializes acceptance. Compatible actions sharing a scope may both commit. Optimizations must preserve equivalent serializable outcomes and global invariants. Replay applies versioned resolved consequences, not current eligibility rules. No implicit clock, randomness or mutable external dependency. Historical semantics and immutable genesis are required. Authoritative simulation evidence may be used when required, but the validator need not own observer experience.
+
+## Illustrative execution walkthrough
+
+Consider a fresh authenticated claim_tile submission for an unclaimed tile after bootstrap closure.
+
+- Intake parses bounded input and establishes principal and envelope validity. Normalization follows the eventual SPEC02 semantic equality contract.
+- Within acceptance isolation, check the bound submission outcome and obtain consistent context. An identical authorized retry returns the original outcome; changed content or a different principal cannot replace it.
+- Evaluate the actor's permission, target identity, occupancy, explicit assumptions and mandatory rules. Resolve the new ownership and verify postconditions.
+- Construct the canonical consequence with historical semantics, source submission identity and validator-assigned metadata. Allocate the next sequence as part of the atomic commit, not as a separately durable reservation.
+- After commit, apply the resolved consequence to the projection or reconstruct it if necessary. No further acceptance may use stale context.
+- Return the outcome and expose the committed record for delivery. In later transport stages these may arrive independently. The observer applies only a contiguous verified prefix and reconciles any dependent prediction.
+
+A competing claim for an already owned exclusive tile is evaluated against the consistent context and applicable rules. A definitive rejection commits its bound outcome without extending history. A storage error or uncertain commit is not a domain rejection. Resolve uncertainty before retrying.
+
+## Conceptual control flow
+
+```text
+Bounded intake and authentication
+  -> envelope and principal/content binding
+  -> acceptance isolation and outcome lookup
+     -> existing authorized outcome: return it
+     -> new bound submission: consistent context and checks
+        -> eligible resolved effects: atomic event + sequence + outcome
+        -> definitive rejection: atomic outcome only
+  -> committed record: projection update / recovery
+  -> outcome and committed-record delivery (independent)
+
+Intake errors, binding denials and operational failures are separate.
+Uncertain commit: resolve before reprocessing.
+```
+
+This flow is illustrative; exact error precedence and physical transaction mechanisms remain design work. Compatible same-scope operations are not automatically rejected. The validator may use trusted simulation evidence where required, but local UI and presentation do not confer authority.
+
+See [Minimal Validator](CrypSA_Minimal_Validator_v0.1.md), [Runtime invariants](CrypSA_Validator_Runtime_Invariants.md) and [Consistency Model](../../spec/CrypSA_Consistency_Model.md).
