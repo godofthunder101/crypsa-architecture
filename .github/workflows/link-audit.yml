@@ -1,0 +1,20 @@
+name: CrypSA Link Audit
+on:
+  push:
+    branches: [spec/spec01j-candidate]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inventory links
+        run: python3 scripts/link_audit.py HEAD > link-audit.json
+      - name: Print findings
+        run: cat link-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: link-audit
+          path: link-audit.json
