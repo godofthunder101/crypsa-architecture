@@ -63,7 +63,7 @@ They must never be:
 
 ### Why This Matters
 
-Canonical event history is the source of truth.
+Canonical history records evolution within immutable genesis and historical semantics; nested records must also be immutable.
 
 If accepted history can be rewritten, replay and reconstruction can no longer be trusted.
 
@@ -110,17 +110,15 @@ Canonical ordering must remain stable across:
 
 ---
 
-## Invariant 4 — `canonical_sequence` Must Be Strictly Increasing
+## Invariant 4 — `canonical_sequence` Must Be Contiguous
 
 For accepted events:
 
 ```text id="strict_order"
-event_n.canonical_sequence < event_n+1.canonical_sequence
+event_n+1.canonical_sequence = event_n.canonical_sequence + 1
 ```
 
-No duplicates.
-No reuse.
-No backward movement.
+Genesis is sequence zero; the first record is one. No duplicates, gaps or sequence consumption on rejection or rollback.
 
 ### Why This Matters
 
@@ -145,7 +143,7 @@ They must never directly:
 
 ### Why This Matters
 
-Truth begins only after validation succeeds.
+Resolved consequences become canonical only after atomic acceptance commits event, sequence and terminal outcome.
 
 Before that, an event is only a proposal.
 
@@ -176,13 +174,13 @@ If canonical changes can happen outside the invariant boundary, CrypSA is no lon
 Given:
 
 * the same candidate event
-* the same canonical context
+* the same canonical context, rules, verified authority and explicit trusted evidence
 
 Validation must produce:
 
 * the same accept/reject result
 * the same rejection reason category
-* the same canonicalization outcome if accepted
+* the same resolved consequences if eligible; acceptance metadata is separate
 
 ### Why This Matters
 
@@ -210,7 +208,7 @@ If the validator receives the same candidate `event_id` more than once:
 
 * it must not canonicalize it multiple times
 * it must not assign multiple canonical_sequence values
-* it must return or map to the original outcome
+* it must return the original terminal outcome only for the same universe, authenticated principal and semantic content; changed content cannot replace it and other principals cannot access it
 
 ### Why This Matters
 
@@ -218,11 +216,11 @@ Idempotency is required for correctness under retries, reconnects, and duplicate
 
 ---
 
-## Invariant 10 — Derived Canonical State Must Be Reconstructable from Canonical Event History
+## Invariant 10 — Derived Canonical State Must Be Reconstructable from Genesis, History and Historical Dependencies
 
 Derived canonical state must always be:
 
-* producible from canonical event history
+* producible from immutable genesis, ordered history and compatible historical semantics and dependencies
 * consistent with replay
 * non-authoritative
 
@@ -243,7 +241,7 @@ If derived state cannot be rebuilt from history, then truth has leaked into muta
 Given:
 
 * the same starting derived canonical state
-* the same canonical event
+* the same canonical event and historical semantics and dependencies
 
 `apply_event` must always produce:
 
@@ -259,7 +257,7 @@ Replay correctness depends on deterministic event application.
 
 These two paths must agree:
 
-1. full replay from canonical event history
+1. full replay from genesis with canonical history and historical dependencies
 2. incremental state updates during normal runtime
 
 They must converge to the same derived canonical state.
@@ -286,7 +284,7 @@ Snapshots must not:
 
 ### Why This Matters
 
-Snapshots are optimization artifacts, not truth artifacts.
+Snapshots are optimization artifacts, not truth artifacts. Verify integrity, history membership and derivation correctness separately; discard invalid snapshots and rebuild from valid history.
 
 ---
 
@@ -310,7 +308,7 @@ For any conflict scope:
 
 * validation must evaluate against a consistent canonical context
 * conflicting events must not both succeed if they cannot both be true
-* acceptance must remain atomic within the scope
+* acceptance must remain atomic across complete validator-derived dependencies, including global invariants; compatible same-scope actions may both succeed
 
 ### Why This Matters
 
@@ -351,7 +349,7 @@ Observer-specific runtime state may track:
 
 These must never affect:
 
-* event validity
+* event validity merely through delivery/session state (authenticated authority and explicit trusted evidence remain required inputs)
 * canonical ordering
 * canonical history contents
 
@@ -368,7 +366,7 @@ After reconnect:
 * observer state may be stale
 * canonical truth must not be stale
 
-Reconnect flow must restore the observer to a state consistent with:
+Reconnect must resolve pending outcomes, detect conflicting records, recover gaps and restore the observer to a state consistent with:
 
 * canonical event history
 * canonical ordering
@@ -421,7 +419,7 @@ The validator must not:
 
 ### Why This Matters
 
-The validator protects truth, not experience.
+The validator protects canonical acceptance, not observer experience. Authoritative simulation and trusted simulation evidence are permitted where required.
 
 ---
 
@@ -462,3 +460,7 @@ This is a runtime correctness guardrail.
 ## One Sentence Summary
 
 A CrypSA validator runtime must preserve append-only canonical history, exclusive canonical ordering, deterministic validation and replay, idempotent event handling, and strict separation between truth, transport, and observer experience.
+
+## Cross-cutting requirements and traceability
+
+Preserve all twenty identifiers. See [approved amendments](../../spec/CrypSA_Contract_Amendments_v0.1.md) and [scenario mapping](../../spec/conformance/SPEC01J7_Traceability.md). Early stages are partial profiles; durability, transport and snapshots are verified at their designated stages. No stale projection acceptance, no bootstrap bypass, no silent historical dependency substitution. Operational failure is distinct from rejection. Invariant 2 requires explicit out-of-order canonical delivery tests in DEV04 in addition to informational timestamp tests in DEV01.
