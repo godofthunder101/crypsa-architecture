@@ -22,7 +22,7 @@ For the underlying runtime model, see:
 
 For terminology definitions, see:
 
-→ ../architecture/CrypSA_Terminology_Primer.md
+→ ../CrypSA_Terminology_Primer.md
 
 ---
 
@@ -73,7 +73,7 @@ In CrypSA:
 * accepted events are appended to canonical event history
 * observers reconstruct state via replay
 
-This removes the requirement for:
+For suitable domains this may reduce reliance on:
 
 * continuous authoritative simulation loop
 * server-owned mutable world state
@@ -88,7 +88,7 @@ CrypSA changes where key responsibilities live.
 ### Simulation
 
 * Traditional → server (authoritative runtime)
-* CrypSA → observer
+* CrypSA → observer where appropriate, authoritative simulation where required
 
 Observers perform local prediction for responsiveness.
 
@@ -129,7 +129,7 @@ These architectural changes lead to different infrastructure characteristics.
 
 Because local prediction occurs on observers:
 
-* the system does not require a continuously running authoritative simulation loop
+* some domains may avoid a continuous authoritative simulation loop; measure total validation and simulation cost
 
 ---
 
@@ -137,7 +137,7 @@ Because local prediction occurs on observers:
 
 Because state is derived from events:
 
-* large state payloads do not need to be transmitted
+* large state payloads may be avoidable, but catch-up, snapshots and dependency transfer can be substantial
 * synchronization is based on events rather than full state updates
 
 ---
@@ -161,7 +161,7 @@ This may result in:
 Because canonical truth is stored as event history:
 
 * backend systems can use append-only storage
-* mutation-heavy state management is reduced
+* mutable projections and operational ledgers still require management; cost reduction is unproven
 
 ---
 
@@ -218,7 +218,7 @@ Optimization strategies may be required.
 
 Canonical event history must be:
 
-* durable
+* durable in profiles that claim durability
 * ordered
 * queryable for replay
 
@@ -255,4 +255,4 @@ These changes may lead to different scaling characteristics and system designs.
 
 ## One Sentence Summary
 
-CrypSA shifts local prediction to observers, replaces synchronized state with canonical event history, and uses validation to define truth, resulting in a fundamentally different distribution of infrastructure responsibilities.
+CrypSA shifts local prediction to observers, replaces synchronized state with canonical event history, and uses atomic acceptance to record canonical consequences, resulting in a fundamentally different distribution of infrastructure responsibilities.
