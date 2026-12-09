@@ -88,7 +88,7 @@ A minimal CrypSA runtime should prove this sequence works end-to-end:
 8. observers replay canonical event history  
 9. observers reconcile local state with canonical event history  
 
-If this works, the CrypSA runtime model is proven in executable form.
+This is a demonstration path, not sufficient conformance evidence.
 
 ---
 
@@ -100,16 +100,18 @@ flowchart LR
 A["Observer Action"] --> B["Invariant Boundary"]
 B -->|Affects Canonical Truth| C["Candidate Event"]
 C --> D["Validator"]
-D -->|Accepted| E["Canonical Event History"]
+D -->|Eligible| T["Atomic Commit: Event + Sequence + Outcome"]
+T --> E["Canonical Event History"]
 D -->|Rejected| G["Reconciliation"]
 E --> F["Replay"]
+H["Genesis and Historical Dependencies"] --> F
 F --> G["Reconciliation"]
 G --> A
 ```
 
 This loop repeats continuously.
 
-> This loop replaces the need for a continuously running authoritative simulation.
+> This fixture needs no continuous authoritative simulation; other domains may require it.
 
 ---
 
@@ -123,9 +125,9 @@ A minimal CrypSA runtime does not require:
 
 Instead:
 
-* validation defines canonical truth
+* atomic acceptance records resolved consequences
 * canonical event history replaces synchronized state
-* observers perform local prediction
+* observers may perform local prediction
 
 ---
 
@@ -134,7 +136,8 @@ Instead:
 A minimal runtime only requires two flows:
 
 * observer → validator: submit candidate event
-* validator → observers: make canonical events available
+* validator → observers: make committed canonical events available
+* validator → submitter: return terminal outcome independently
 
 No direct state synchronization is required.
 
@@ -171,8 +174,7 @@ It is responsible for:
 * receiving candidate events
 * evaluating them using validation rules derived from applicable invariants
 * determining whether the candidate event becomes canonical
-* assigning `canonical_sequence`
-* appending accepted events to canonical event history
+* atomically committing resolved record, contiguous sequence and terminal outcome
 * making canonical events available to observers
 
 The validator may run:
@@ -187,7 +189,7 @@ The role does.
 
 ## 3. Canonical Event History
 
-Canonical event history is the source of truth.
+Canonical history records evolution within immutable genesis and historical semantics.
 
 A minimal implementation only needs:
 
@@ -211,7 +213,7 @@ A minimal implementation must prove:
 
 * replay is deterministic
 * replay produces identical results from identical history
-* state can be rebuilt from canonical event history alone
+* derived canonical state can be rebuilt from genesis, ordered history and historical dependencies
 
 ---
 
@@ -272,9 +274,14 @@ So a candidate event is created:
 
 ```json
 {
-  "event_type": "tile.claim_requested",
+  "schema_version": "illustrative_v1",
+  "universe_id": "grid_A",
+  "event_id": "claim_001",
+  "event_type": "claim_tile",
   "actor_id": "observer_a",
-  "target_tile": [2, 3]
+  "target_ids": ["tile_2_3"],
+  "payload": {},
+  "precondition_refs": []
 }
 ```
 
@@ -285,7 +292,7 @@ So a candidate event is created:
 The validator evaluates the candidate event using validation rules derived from applicable invariants:
 
 * structure is valid
-* actor exists
+* authenticated principal is authorized to act as actor; actor exists
 * tile exists
 * tile is not already claimed
 
@@ -293,10 +300,17 @@ The validator evaluates the candidate event using validation rules derived from 
 
 ```json
 {
+  "schema_version": "illustrative_v1",
+  "event_version": "illustrative_v1",
+  "universe_id": "grid_A",
+  "canonical_event_id": "canonical_017",
+  "source_event_id": "claim_001",
   "canonical_sequence": 17,
   "event_type": "tile.claimed",
   "actor_id": "observer_a",
-  "target_tile": [2, 3]
+  "target_ids": ["tile_2_3"],
+  "payload": {"owner": "observer_a"},
+  "accepted_at": "illustrative_commit_time"
 }
 ```
 
@@ -305,7 +319,7 @@ Event becomes canonical and is appended.
 ### If rejected
 
 * canonical event history does not change
-* the rejection reason may be returned to the observer
+* safely bound definitive rejection records a machine-readable code; operational failure is distinct
 
 ---
 
@@ -339,7 +353,7 @@ If different:
 
 * local state is corrected
 
-All observers converge.
+Observers converge given reachable trusted authority, eventual delivery and complete compatible dependencies.
 
 ---
 
@@ -414,7 +428,7 @@ Shared
 Keep it extremely small:
 
 * one event type
-* one invariant
+* one domain occupancy invariant plus all mandatory core architectural invariants
 * two observers
 * no smoothing
 * no production networking
@@ -442,9 +456,7 @@ A demo must show:
 
 # Why This Matters
 
-This document proves:
-
-> CrypSA is not just an idea — it is a minimal executable system.
+This document describes a proposed executable demonstration; it does not establish that the reference runtime exists or passes tests.
 
 It provides the bridge from:
 
@@ -466,3 +478,7 @@ It provides the bridge from:
 
 A minimal CrypSA runtime proves that observers can act locally, candidate events can be validated into canonical event history, and canonical truth can be replayed and reconciled across observers using a small, well-defined set of components.
 👉 This demonstrates that canonical truth can exist without a continuously running authoritative simulation.
+
+## Candidate guidance boundary
+
+Follow [approved amendments](../spec/CrypSA_Contract_Amendments_v0.1.md). Dedicated adapters and prediction are optional. Examples are illustrative, not finalized schemas or runtime evidence. DEV06 semantic inspection and action discovery must use authorized read views and ordinary candidate submission; no direct mutation or lens-based confidentiality. DEV01 begins with a headless 4x4 grid and explicit canonical bootstrap.
