@@ -66,7 +66,14 @@ def audit(revision):
                 definitions += 1
                 targets.append(definition[1] or definition[2])
             for name in re.findall(r"\x60([A-Za-z0-9_./-]+\.md)\x60", line):
-                if not any(p == name or p.endswith("/" + name) for p in paths):
+                relative = posixpath.normpath(posixpath.join(posixpath.dirname(path), name))
+                explicit = name.startswith(("./", "../", "/"))
+                if name.startswith("/"):
+                    relative = posixpath.normpath(name.lstrip("/"))
+                exists = relative in paths or (not explicit and name in paths)
+                if not exists and not explicit and "/" not in name:
+                    exists = any(p.endswith("/" + name) for p in paths)
+                if not exists:
                     advisory.append(dict(file=path, line=number, target=name, reason="informal_filename_unresolved"))
             for target in targets:
                 parsed = urlsplit(target)
