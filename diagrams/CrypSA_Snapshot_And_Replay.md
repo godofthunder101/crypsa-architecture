@@ -25,20 +25,22 @@ For the authoritative conceptual flow of the system, see:
 ```mermaid
 flowchart LR
 
-A[Canonical Event History] --> B[Create Snapshot at canonical_sequence N]
+A[Genesis + History + Historical Semantics] --> B[Create Snapshot at canonical_sequence N]
 
 B --> C[Observer Connects or Reconnects]
-C --> D[Load Snapshot at canonical_sequence N]
+C --> D[Verify Snapshot Integrity, Prefix and Derivation]
+D -->|Invalid| X[Rebuild from Valid History]
+X --> H
 
 A --> E[Fetch Events After canonical_sequence N]
 
-D --> F[Apply Snapshot State]
+D -->|Verified| F[Apply Snapshot State]
 E --> G[Replay Event Tail]
 
-F -->|Base State| H[Reconstructed Derived Canonical State]
-G -->|Apply Events| H
+F --> G
+G -->|Apply Ordered Tail| H[Reconstructed Derived Canonical State]
 
-H --> I[Observer Continues Local Simulation]
+H --> I[Observer Reads State or Optionally Simulates]
 ````
 
 ---
@@ -65,7 +67,7 @@ A snapshot:
 
 * is derived from canonical event history
 * captures derived canonical state at a specific canonical_sequence
-* is tied to a known position in history
+* binds universe, sequence, last event, prefix digest, genesis, schema, dependencies and state digest
 
 This allows:
 
@@ -77,7 +79,7 @@ This allows:
 
 When an observer connects or reconnects, it can:
 
-* load a snapshot
+* load a verified snapshot; discard invalid snapshots and rebuild from valid history
 * avoid replaying from genesis
 
 ---
