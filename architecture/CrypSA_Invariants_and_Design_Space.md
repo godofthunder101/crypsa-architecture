@@ -105,7 +105,7 @@ If these are not preserved, the system is no longer a CrypSA system.
 
 ## 3. Derived State Is Not Truth
 
-* All state is derived from canonical event history  
+* Derived canonical state is reconstructed from genesis, canonical history and historical dependencies  
 * Derived canonical state is a projection  
 * Derived canonical state may be reconstructed at any time via replay of canonical event history  
 
@@ -152,7 +152,7 @@ But:
 Given the same:
 
 * canonical event history  
-* interpretation logic  
+* immutable genesis and compatible historical consequence semantics and dependencies  
 
 replay must produce equivalent derived canonical state  
 
@@ -179,9 +179,9 @@ These are not undefined — they are **design axes** that must be decided based 
 
 Options include:
 
-* local validator (single-player / offline / fallback)  
+* local validator (single-player / independently authorized offline universe)  
 * remote validator (shared systems)  
-* hybrid models  
+* hybrid models with exclusive acceptance authority; distributed authority deferred
 
 CrypSA defines the role of the validator, not its location  
 
@@ -253,7 +253,7 @@ Systems may choose:
 * logical/domain partitioning  
 * hybrid models  
 
-CrypSA defines conflict scope,  
+Validator derives complete dependencies; partitioning cannot bypass global invariants,  
 but not how partitions are implemented  
 
 ---
@@ -262,7 +262,7 @@ but not how partitions are implemented
 
 CrypSA is transport-agnostic, but requires:
 
-* reliable delivery of canonical events  
+* eventual delivery and gap recovery under stated convergence assumptions  
 * correct ordering of canonical events  
 * replay-safe communication  
 
@@ -277,15 +277,15 @@ The transport implementation is product-dependent
 Systems may choose:
 
 * strict validation  
-* lightweight validation with monitoring  
-* trust-weighted systems  
+* mandatory validation with optional monitoring  
+* trust-weighted supplemental checks that never waive mandatory invariants  
 * hybrid approaches  
 
 CrypSA enforces that:
 
 👉 If accepted, an event becomes canonical and is appended to canonical event history  
 
-but does not enforce a single validation strictness model  
+Mandatory invariants cannot be waived; evidence mechanisms may vary.  
 
 ---
 
@@ -297,7 +297,7 @@ These axes help implementers reason about choices.
 
 ## Validation Strictness
 
-* strict validation ↔ permissive validation  
+* lightweight sufficient evidence ↔ extensive sufficient evidence (mandatory invariants fixed)  
 
 ---
 
