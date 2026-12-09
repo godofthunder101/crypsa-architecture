@@ -6,7 +6,7 @@ This diagram shows how a local observer action becomes part of canonical event h
 
 It represents the runtime loop:
 
-> local simulation → validation → canonical event history → observer reconciliation
+> optional local simulation → validation → atomic acceptance → canonical event history → observer reconciliation
 
 For the authoritative conceptual flow of the system, see:
 
@@ -30,13 +30,17 @@ C --> D[Submit to Validator]
 
 D --> E[Validation and Invariant Enforcement]
 
-E -->|Accepted| F[Assign canonical_sequence and Append to Canonical Event History]
-E -->|Rejected| G[Return rejection result to observer]
+E -->|Eligible| F[Atomic Commit: Event + Sequence + Outcome]
+E -->|Ineligible| G[Record Rejection Outcome]
+E -->|Operational Failure| O[Resolve or Report Unknown]
+F --> R[Acceptance Outcome]
+R --> J
 
 F --> H[Observers receive canonical events]
-H --> J[Observer Reconciliation]
+H --> K[Apply Ordered Canonical Records]
+K --> J[Observer Reconciliation]
 G --> J
-J --> K[Derived Canonical State Updated]
+
 ````
 
 ---
@@ -46,7 +50,7 @@ J --> K[Derived Canonical State Updated]
 ### 1. Local Phase
 
 * the observer performs an action
-* the observer simulates it immediately
+* the observer may simulate it immediately
 * a candidate event is created
 
 At this point:
@@ -99,7 +103,7 @@ Observers:
 
 And:
 
-> validation is the boundary that determines what becomes canonical truth
+> validation determines eligibility; atomic acceptance establishes canonical records
 
 ---
 
