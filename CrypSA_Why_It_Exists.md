@@ -15,13 +15,13 @@ The goal of CrypSA is to provide a model where digital universes remain:
 * persistent
 * reconstructable
 
-without requiring centralized continuous simulation.
+without requiring centralized continuous simulation in domains where sufficient validation is possible.
 
 ---
 
 ## The Traditional Multiplayer Model
 
-Most multiplayer systems rely on centralized authority and continuous simulation.
+Many multiplayer systems use centralized authority and continuous simulation; other established designs use event sourcing, replication or hybrid approaches.
 
 ```text id="7j5g0p"
 Players
@@ -77,11 +77,11 @@ This leads to:
 
 ### Infrastructure Coupling
 
-When the system responsible for maintaining canonical truth is removed, the world disappears.
+When essential persisted data or compatible execution semantics are lost, reconstruction may become impossible.
 
 More precisely:
 
-> the canonical event history of the world is lost
+> history, genesis or required historical dependencies may be lost
 
 Persistent worlds are therefore tied to:
 
@@ -142,7 +142,7 @@ Observers simulate locally.
 
 Canonical event history evolves only through validated events.
 
-This removes the need for continuous centralized simulation of the entire world.
+This may reduce the need for continuous centralized simulation in suitable domains; authoritative simulation remains permitted.
 
 ---
 
@@ -174,6 +174,8 @@ Candidate Event
 ↓
 Validation
 ↓
+Atomic Acceptance
+↓
 Canonical Event
 ↓
 Canonical Event History (extended)
@@ -192,6 +194,7 @@ The world is defined by:
 * identities
 * invariants
 * canonical event history
+* immutable genesis and preserved historical semantics
 
 These components allow the universe to be reconstructed through replay, even if the underlying infrastructure changes.
 
@@ -211,7 +214,7 @@ CrypSA proposes an architecture that makes this possible.
 
 CrypSA exists because traditional architectures struggle to support large persistent digital universes.
 
-By separating local simulation from canonical event history and evolving the universe through validated events, CrypSA provides a scalable and durable model for shared digital worlds.
+By separating local simulation from canonical event history and evolving the universe through validated events, CrypSA proposes a model whose scalability and durability must be demonstrated for shared digital worlds.
 
 ---
 
