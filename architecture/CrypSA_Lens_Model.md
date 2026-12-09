@@ -76,7 +76,7 @@ This allows:
 
 * different observers to see different views
 * gameplay context to shape interpretation
-* visibility and access rules to apply locally
+* presentation visibility and interaction relevance to apply locally
 * presentation to vary without affecting truth
 
 Lenses make this separation explicit.
@@ -101,6 +101,8 @@ It may:
 ## What a Lens Is Not
 
 A lens is not:
+
+* an access-control or confidentiality mechanism
 
 * a source of canonical event history
 * a validation system
@@ -210,7 +212,7 @@ Observers:
 
 A CrypSA observer is:
 
-> canonical reconstruction + local simulation + lens-based interpretation
+> canonical consumption, with optional local simulation and lens-based interpretation
 
 ---
 
@@ -225,7 +227,7 @@ Examples:
 * a highlighted action may still fail validation
 
 > Lenses shape interpretation
-> Validation defines reality
+> Atomic acceptance establishes canonical records
 
 ---
 
