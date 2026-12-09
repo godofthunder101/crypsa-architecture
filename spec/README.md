@@ -250,3 +250,10 @@ These specifications are:
 ## One Sentence Summary
 
 The `spec/` folder defines the authoritative runtime behavior of CrypSA—how events, validation, consistency, replay, identity, snapshots, and transport work together to produce shared canonical reality defined by canonical event history.
+
+## Candidate reconstruction contracts
+
+* [Replay Model](CrypSA_Replay_Model.md)
+* [Snapshot Model](CrypSA_Snapshot_Model.md)
+* [Versioning](CrypSA_Spec_Version.md)
+* [Portability Model](CrypSA_Portability_Model.md)
