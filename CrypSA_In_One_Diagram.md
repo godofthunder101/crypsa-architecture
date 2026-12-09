@@ -6,7 +6,7 @@ This diagram provides a complete, high-level view of the CrypSA architecture.
 
 It shows how:
 
-* observers simulate locally
+* observers may simulate locally
 * candidate events cross the invariant boundary
 * the validator determines what becomes canonical
 * canonical event history drives reconstruction via replay
@@ -47,10 +47,12 @@ B --> E
 E --> V
 V --> F
 
-F -->|Accepted| G
+F -->|Eligible| T[Atomic Acceptance]
+T -->|Committed| G
 F -->|Rejected| B
 
 G -->|Replay| H
+J[Genesis and Historical Semantics] --> H
 H --> C
 ```
 
@@ -60,7 +62,7 @@ H --> C
 
 ### Observer Loop (Left Side)
 
-The observer continuously:
+An interactive observer may:
 
 * renders experience (UI)
 * simulates locally
@@ -129,7 +131,7 @@ If accepted:
 
 Canonical event history is:
 
-> the only source of truth
+> the authoritative record of evolution within immutable genesis and historical semantics
 
 Derived canonical state is useful, but it is reconstructed from canonical event history via replay and is not independently authoritative.
 
@@ -143,7 +145,7 @@ From canonical event history:
 * observers receive canonical updates
 * local state is corrected or confirmed
 
-This ensures:
+Given reachable trusted authority, eventual delivery and complete compatible dependencies:
 
 > all observers converge toward equivalent derived canonical state
 
@@ -151,12 +153,11 @@ This ensures:
 
 ## Key Insight
 
-> CrypSA does not synchronize state.
-> It synchronizes validated events.
+> CrypSA distributes committed canonical events; verified snapshots may accelerate reconstruction.
 
 And:
 
-> validation determines what becomes canonical
+> validation determines eligibility; atomic acceptance establishes canonical records
 
 ---
 
