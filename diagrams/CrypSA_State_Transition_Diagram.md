@@ -25,13 +25,13 @@ For the authoritative conceptual flow of the system, see:
 flowchart TD
 
 S0["Derived Canonical State S_n"]
-A["Local Simulation"]
+A["Optional Local Simulation or Action"]
 B["Invariant Boundary Check"]
 C["Create Candidate Event"]
 D["Validation and Invariant Enforcement"]
 R["Event Rejected"]
-E["Event Accepted"]
-O["Assign canonical_sequence"]
+E["Resolve Consequences"]
+O["Atomic Commit: Event + Sequence + Outcome"]
 S1["Derived Canonical State S_n+1"]
 
 S0 --> A
@@ -45,9 +45,11 @@ C --> D
 D -->|Rejected| R
 R --> A
 
-D -->|Accepted| E
+D -->|Eligible| E
 E --> O
-O --> S1
+O --> H["Apply Committed Record"]
+S0 --> H
+H --> S1
 
 S1 --> A
 ````
@@ -151,7 +153,7 @@ If rejected:
 
 And:
 
-> local simulation may propose changes, but only validation can make them real.
+> local simulation may propose changes, but only atomic acceptance can record canonical consequences.
 
 ---
 
