@@ -99,7 +99,7 @@ Replay applies them deterministically in canonical_sequence order to reconstruct
 Once reconstructed:
 
 * the observer has up-to-date derived canonical state
-* local simulation resumes
+* local simulation may resume
 
 ---
 
@@ -110,7 +110,7 @@ Once reconstructed:
 
 And:
 
-> all reconstructed state ultimately derives from events accepted through validation
+> derived canonical state depends on genesis, committed events and preserved historical semantics
 
 ---
 
@@ -118,7 +118,7 @@ And:
 
 This diagram reflects:
 
-* **Truth** → canonical event history (produced via validation)
+* **Truth** → canonical event history (extended through atomic acceptance)
 * **Reconstruction** → replay + snapshot
 * **Experience** → observer simulation
 
@@ -138,4 +138,4 @@ This diagram maps to:
 
 ## One Sentence Summary
 
-CrypSA uses snapshots as cached reconstruction points, allowing observers to load a known state and replay only the remaining events in canonical_sequence order, while canonical event history—produced through validation—remains the authoritative source of truth.
+CrypSA uses snapshots as cached reconstruction points, allowing observers to load a known state and replay only the remaining events in canonical_sequence order, while canonical event history—extended through atomic acceptance—remains the authoritative source of truth.
