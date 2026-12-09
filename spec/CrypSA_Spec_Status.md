@@ -4,8 +4,8 @@ This document describes the maturity of each specification in the `spec/` folder
 
 ---
 
-> Canonical event history is the source of truth.  
-> Derived canonical state is a projection of canonical event history. It is not the source of truth.
+> Canonical history is the authoritative record of evolution within immutable genesis and historical semantics.  
+> Derived canonical state is reconstructed from genesis, history and required historical dependencies. It is not the source of truth.
 
 ---
 
@@ -66,6 +66,9 @@ Sufficient implementation and verification evidence for the declared scope; not 
 | Snapshot Model    | Defined  |
 | Identity Model    | Defined  |
 | Transport Model   | Draft    |
+| Genome Model | Draft |
+| Genesis Model | Draft |
+| Portability Model | Draft |
 
 ---
 Transport Model is provisional within its communication scope and cannot override canonical semantics.
@@ -83,7 +86,7 @@ Transport Model is provisional within its communication scope and cannot overrid
 
 ## Relationship to Authority
 
-All documents in `spec/` are authoritative for runtime behavior.
+Normative contracts in `spec/` govern runtime behavior within scope. Indexes, maturity registers and conformance evidence do not independently redefine behavior.
 
 Status reflects **maturity**, not authority.
 
@@ -144,4 +147,4 @@ by:
 
 ## One Sentence Summary
 
-CrypSA v0.1 specifications are structurally complete and transitioning toward full runtime validation through implementation of a minimal validator system.
+CrypSA v0.1 candidate contracts await formal schemas, consistency review and executable verification.
