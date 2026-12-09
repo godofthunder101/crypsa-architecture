@@ -33,7 +33,9 @@ class LinkAuditTests(unittest.TestCase):
             self.assertEqual(report["documents"], 4)
             self.assertEqual(report["checked"], 7)
             self.assertEqual(report["external_unchecked"], 1)
-            self.assertEqual(report["fragments_unchecked"], 1)
+            self.assertEqual(report["fragments_unchecked"], 0)
+            self.assertEqual(report["anchor_checked"], 1)
+            self.assertEqual(report["advisory"][0]["reason"], "approximate_anchor_unresolved")
             self.assertEqual([(f["target"], f["category"]) for f in report["findings"]],
                              [("docs/A.md", "active"), ("missing.md", "historical")])
             strict = subprocess.run(cmd + ["--strict"], cwd=tmp, capture_output=True, text=True)
