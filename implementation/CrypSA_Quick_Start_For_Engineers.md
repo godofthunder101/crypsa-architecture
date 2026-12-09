@@ -76,33 +76,21 @@ The key requirement:
 
 Start with a very small set of events.
 
-Recommended initial set:
-
-* `mint_object`
-* `place_structure`
-* `destroy_structure`
-
-Optional next step:
-
-* `transfer_object`
-
-These are enough to prove:
-
-* validation
-* conflict handling
-* reconstruction
-
----
+Recommended initial set: `claim_tile` intent and `tile.claimed` consequence after explicit bootstrap of a 4x4 grid and actors A/B. Expanded Mint and structure placement follow later.
 
 ## Step 3 — Store Canonical Event History
 
-Canonical event history is the source of truth.
+Canonical history records evolution within immutable genesis and historical semantics.
 
 Example structure:
 
 ```text
 CanonicalEvent
 --------------
+schema_version
+event_version
+universe_id
+source_event_id
 canonical_event_id
 canonical_sequence
 event_type
@@ -200,25 +188,27 @@ Example structure:
 ```text
 CandidateEvent
 --------------
+schema_version
+universe_id
 event_id
 event_type
 actor_id
 target_ids
 payload
 precondition_refs
-client_time
+observer_time
 ```
 
 Notes:
 
 * `event_id` must be unique (used for idempotency)
 * duplicate event_ids must not produce multiple canonical events
-* `client_time` is informational only
+* `observer_time` is optional and informational only
 * ordering is determined by canonical_sequence assigned by the validator
 
 ---
 
-## Step 8 — Validate on the Server
+## Step 8 — Validate at the Acceptance Authority
 
 The validator evaluates candidate events through a validation pipeline.
 
@@ -234,46 +224,33 @@ Typical stages:
 
 Example:
 
-```python
-def validate_event(event):
-    if not schema_valid(event):
-        return reject("invalid_schema")
-
-    if not identities_valid(event):
-        return reject("invalid_identity")
-
-    if not preconditions_hold(event):
-        return reject("precondition_failed")
-
-    if violates_invariants(event):
-        return reject("invariant_violation")
-
-    if not event_rules_valid(event):
-        return reject("rule_violation")
-
-    return accept()
+```text
+Authenticate and bind principal, universe, submission ID and semantic content.
+Under consistent acceptance context, check existing outcome.
+Validate mandatory identity, authorization, rules and preconditions.
+Resolve consequences and check postconditions.
+Return eligibility or a safely bound rejection; operational failure is distinct.
 ```
 
 ---
 
-## Step 9 — Append Accepted Events
+## Step 9 — Atomically Commit Acceptance
 
 If validation succeeds:
 
-* If accepted, an event becomes canonical and is appended to canonical event history
-* assign canonical metadata (including `canonical_sequence`)
-* append to canonical event history
+* atomically commit resolved event, contiguous sequence and terminal outcome
 * update derived canonical state via replay
 * notify observers
 
 Example:
 
-```python
-def accept_event(event):
-    canonical_event = assign_canonical_metadata(event)  # assigns canonical_sequence
-    append_to_event_history(canonical_event)
-    apply_to_derived_state(canonical_event)
-    notify_observers(canonical_event)
+```text
+Within the same consistent acceptance transaction:
+  commit resolved event + next contiguous sequence + terminal outcome
+After commit:
+  update projection or rebuild before further acceptance
+  publish committed record and return outcome independently
+If commit uncertain: resolve persisted outcome before retry
 ```
 
 ---
@@ -291,7 +268,7 @@ This may involve:
 
 Because reconstruction is deterministic:
 
-> all observers converge on equivalent derived canonical state reconstructed from canonical event history
+> observers converge given reachable trusted authority, eventual delivery and complete compatible reconstruction inputs
 
 ---
 
@@ -300,7 +277,7 @@ Because reconstruction is deterministic:
 Given the same:
 
 * canonical event history
-* interpretation logic
+* immutable genesis and compatible historical semantics and dependencies
 
 replay must produce equivalent derived canonical state
 
@@ -315,8 +292,7 @@ Reconstruct world via replay
 → Invariant boundary check
 → Candidate event submission
 → Validator validation
-→ Assign canonical_sequence
-→ Canonical event history updated
+→ Atomic commit of event, sequence and outcome
 → Derived canonical state reconstructed via replay
 → Observer reconciliation
 ```
@@ -333,8 +309,7 @@ The validator:
 
 The validator does **not**:
 
-* simulate the world
-* predict outcomes
+* own observer simulation or prediction (trusted authoritative simulation is permitted where required)
 * control user experience
 
 > The validator controls truth, not simulation
@@ -359,7 +334,7 @@ These are added later.
 
 ## Recommended First Demo
 
-### Structure Placement
+### Grid Tile Claim
 
 Why:
 
@@ -398,3 +373,9 @@ With these, a persistent event-driven system can be built.
 ## One Sentence Summary
 
 A minimal CrypSA system allows observers to simulate locally while a validator validates candidate events; if accepted, an event becomes canonical and is appended to canonical event history, which is then used to reconstruct derived canonical state via deterministic replay across all observers.
+
+## Engineering entry conditions and semantic access
+
+Complete SPEC02 and DESIGN01 before implementation. All examples are illustrative. DEV01 volatile core, DEV02 conflicts/prediction, DEV03 durable recovery, DEV04 transport, DEV05 snapshots, DEV06 semantic workshop, DEV07 expanded Mint, DEV08 independent replay. See [approved amendments](../spec/CrypSA_Contract_Amendments_v0.1.md) and [traceability](../spec/conformance/SPEC01J7_Traceability.md).
+
+Expose stable semantic action discovery, action descriptions, authorized universe/object/history/outcome/observer inspection and ordinary candidate submission. Human and AI operators share the same authority boundary. Inspection must not expose mutable aliases or unauthorized data; lenses are not access control. Provide machine-readable outcomes and human-readable summaries, explicit pending/unknown status, correlation IDs and reproducible evidence. No JSON digging should be necessary for routine workshop operations. These are proposed DEV06 interface responsibilities, not finalized API names. Earlier stages should preserve headless testability. No privileged debug mutation in production; isolate fault injection.
