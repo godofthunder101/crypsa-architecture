@@ -38,3 +38,29 @@ Local and remote deployments preserve logical authority; transition requires con
 ## Acceptance evidence
 
 Pin specification, implementation, fixture and environment. Test accepted claim, occupied tile rejection, identical retry, changed-content reuse, unauthorized actor, wrong universe, immutable records, bootstrap closure, no bypass and full replay equivalence. Extend fixtures for later stages; do not infer correctness from one successful demonstration. Preserve failures and distinguish structural documentation checks from runtime conformance.
+
+## Practical local quick start (illustrative, not implemented)
+
+1. Establish the immutable genesis for the grid fixture, with an empty object registry at sequence zero. Apply the authorized canonical bootstrap records and close bootstrap authority.
+2. Connect a headless observer and reconstruct the resulting projection. Establish the authenticated principal for actor A.
+3. Submit claim_tile targeting an eligible unclaimed tile, using a fresh submission identity and the complete candidate envelope. Empty explicit preconditions do not waive occupancy or authorization checks.
+4. Resolve the claim under consistent context. Atomically commit tile.claimed, its next sequence and terminal outcome, or record a safely bound definitive rejection without a sequence.
+5. Apply the committed record to the observer projection and correlate the outcome. Compare incremental application with full reconstruction. Repeat the submission and verify no additional consequence.
+
+This is a proposed DEV01 walkthrough, not an executable command sequence or evidence of success. DEV02 adds contention and prediction fixtures; remote delivery and reconnect are DEV04, and verified snapshot-assisted recovery is DEV05.
+
+## Logical components and deployment
+
+| Component | Responsibility |
+| --- | --- |
+| Intake | Bounded parsing, authentication and envelope checks |
+| Acceptance core | Binding, consistent context, domain checks and resolved effects |
+| Transaction store | Atomic history, sequence and terminal outcome commitment |
+| Replay | Version-aware deterministic reconstruction |
+| Inspection | Read-only semantic views and evidence |
+| Observer | Optional intent submission and prediction, canonical reconstruction |
+| Transport | Later authenticated messaging and catch-up |
+
+These are logical responsibilities, not selected libraries or physical modules. The local observer can call the same acceptance interface in-process; a later remote observer uses a transport boundary. Neither deployment permits bypassing the acceptance core. Moving an existing universe requires controlled authority handover and ledger continuity.
+
+A passing local demonstration establishes only the tested local behavior. Remote delivery, crash durability, snapshots and independent replay require separate evidence. See [Local-first development](../CrypSA_Local_First_Development_Approach.md), [Runtime flow](CrypSA_Validator_Runtime_Flow.md) and [Runtime test plan](CrypSA_Validator_Runtime_Test_Plan.md).
