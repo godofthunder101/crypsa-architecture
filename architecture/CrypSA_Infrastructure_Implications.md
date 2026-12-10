@@ -9,7 +9,7 @@ It focuses on **what changes compared to traditional architectures**, not on mea
 The goal is to provide a clear, neutral understanding of:
 
 * how responsibilities shift within the system
-* what infrastructure patterns are no longer required
+* what infrastructure patterns may be unnecessary in suitable domains
 * what new considerations are introduced
 
 This document does not claim performance improvements.
@@ -44,7 +44,7 @@ If there is any conflict:
 
 ## Traditional System Model
 
-In a typical server-authoritative system:
+One illustrative continuously simulated server-authoritative system is described below. Conventional architectures may also use event sourcing, prediction, selective simulation and delta replication.
 
 > In this document, “server” refers to a traditional authoritative runtime, not the CrypSA validator role.
 
@@ -67,7 +67,7 @@ This requires:
 
 In CrypSA:
 
-* observers perform local prediction
+* observers may perform local prediction
 * actions become candidate events when crossing the invariant boundary
 * the validator determines what becomes canonical
 * accepted events are appended to canonical event history
@@ -90,7 +90,7 @@ CrypSA changes where key responsibilities live.
 * Traditional → server (authoritative runtime)
 * CrypSA → observer where appropriate, authoritative simulation where required
 
-Observers perform local prediction for responsiveness.
+Observers may perform local prediction for responsiveness.
 
 ---
 
@@ -114,7 +114,7 @@ The validator defines what becomes canonical.
 
 ### Synchronization
 
-* Traditional → state replication
+* Illustrative baseline → state replication (other conventional approaches exist)
 * CrypSA → canonical event distribution
 
 Observers receive events and derive state independently.
@@ -152,7 +152,7 @@ This may result in:
 
 * smaller payload sizes
 * different bandwidth patterns
-* reliance on ordered event delivery (`canonical_sequence`)
+* reliance on ordered application (`canonical_sequence`), with duplicate and gap recovery despite unordered delivery
 
 ---
 
@@ -176,7 +176,7 @@ Because state is derived:
 
 ## New Considerations
 
-CrypSA introduces new areas that must be handled carefully.
+CrypSA emphasizes areas that must be handled carefully; these concerns are not unique to CrypSA.
 
 ### Validator Scalability
 
@@ -255,4 +255,4 @@ These changes may lead to different scaling characteristics and system designs.
 
 ## One Sentence Summary
 
-CrypSA shifts local prediction to observers, replaces synchronized state with canonical event history, and uses atomic acceptance to record canonical consequences, resulting in a fundamentally different distribution of infrastructure responsibilities.
+CrypSA permits optional local prediction and uses atomic acceptance and canonical history for shared consequences; infrastructure tradeoffs relative to competent alternatives require measurement.
