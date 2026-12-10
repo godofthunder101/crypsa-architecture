@@ -20,7 +20,7 @@ Derived canonical state MAY be materialized, cached or discarded and reconstruct
 
 ## Authority boundary
 
-Candidate intent → validation → eligible resolved consequence → atomic acceptance → canonical record → replay. Failed commit does not establish an accepted event. Rejection does not alter canonical history. Observers, adapters and lenses MUST NOT bypass acceptance.
+Candidate intent → validation → eligible resolved consequence → atomic acceptance → canonical record → replay. A definitively uncommitted transaction does not establish an accepted event. An uncertain commit MUST be resolved before reprocessing or reporting a terminal outcome. Rejection does not alter canonical history. Observers, adapters and lenses MUST NOT bypass acceptance.
 
 ## Common misinterpretations
 
