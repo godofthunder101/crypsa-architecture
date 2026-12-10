@@ -12,7 +12,7 @@ A full snapshot MUST contain derived canonical state, universe identity, canonic
 Integrity, membership in the intended history prefix and correctness of derivation are separate checks. A checksum alone does not establish correct derivation or authority. Require trusted provenance or verified reconstruction in addition to integrity and prefix checks. Snapshot state MUST equal full replay at its declared boundary.
 
 ## Recovery
-Verify snapshot before use; apply contiguous tail from sequence N+1 to desired head. Snapshot plus tail MUST equal full replay at the same head. Invalid, incompatible or corrupt snapshot MUST be discarded and rebuilt from valid history. Missing required history/dependencies fails closed. Never silently substitute defaults or treat a snapshot as genesis.
+Verify snapshot before use; apply contiguous tail from sequence N+1 to desired head. Snapshot plus tail MUST equal full replay at the same head. Invalid, incompatible or corrupt snapshot MUST NOT be used. Reconstruct from valid history and required historical dependencies; rebuild a checkpoint if needed. If reconstruction inputs are unavailable, fail closed. Missing required history/dependencies fails closed. Never silently substitute defaults or treat a snapshot as genesis.
 
 Snapshots are immutable checkpoints; replacement creates a new checkpoint. Old snapshots may be removed without removing required history. Frequency, compression and storage technology remain implementation choices subject to correctness.
 
