@@ -90,7 +90,7 @@ Normative contracts in `spec/` govern runtime behavior within scope. Indexes, ma
 
 Status reflects **maturity**, not authority.
 
-> A Draft spec is still authoritative within its scope, but may change.
+> A normative Draft contract governs its declared scope subject to approved amendments and precedence; its maturity does not establish implementation readiness.
 
 ---
 
@@ -104,7 +104,7 @@ CrypSA is currently transitioning from:
 
 > **Defined → Testable**
 
-This phase involves:
+This phase first requires candidate review, SPEC02 formal contracts and DESIGN01 implementation design. Subsequent development involves:
 
 * building the Minimal Validator v0.1
 * validating runtime behavior
