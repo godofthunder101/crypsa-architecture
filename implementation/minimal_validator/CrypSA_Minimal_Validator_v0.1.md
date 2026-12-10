@@ -27,7 +27,7 @@ Canonical record fields: schema_version, event_version, universe_id, canonical_e
 
 ## Runtime responsibilities
 
-Authenticate principal, bind submission ID and semantic content, validate consistent context, resolve consequences and check postconditions. Commit event, sequence and terminal outcome atomically. Definitive rejection records a bound outcome without allocating a sequence. Operational errors and uncertain commits are distinct. Identical authorized retries return original outcome; changed content or unauthorized principal must not replace or disclose it.
+Authenticate principal, bind submission ID and semantic content, validate consistent context, resolve consequences and check postconditions. Commit event, sequence and terminal outcome atomically. Safely bound definitive rejection records a terminal outcome without allocating a sequence. Operational errors and uncertain commits are distinct. Identical authorized retries return the original terminal outcome if committed; resolve uncertainty before reprocessing; changed content or unauthorized principal must not replace or disclose it.
 
 Derived canonical state is reconstructable from genesis, ordered history and historical dependencies. Block acceptance against stale projections; rebuild before resuming. Publish only after commit. Outcome response and event delivery are independent.
 
