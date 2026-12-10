@@ -44,7 +44,7 @@ In CrypSA:
 
 👉 invariants define what is **allowed to become truth**
 
-They are enforced at the **invariant boundary** during validation.
+Candidate eligibility is enforced at the invariant boundary; other invariants require transaction, storage, authority and replay mechanisms.
 
 ---
 
@@ -114,7 +114,7 @@ They describe what is valid within that system.
 
 * a player cannot move through walls  
 * inventory cannot exceed capacity  
-* an entity must exist before it can be modified  
+* a product-specific inventory item may require a particular upgrade before use  
 
 ---
 
@@ -238,7 +238,7 @@ Invariants do not:
 * define networking behavior
 * define user experience
 
-👉 They constrain truth, not implementation
+They constrain observable correctness without selecting a particular implementation technology.
 
 ---
 
@@ -288,7 +288,7 @@ Together, they ensure that:
 
 * only valid events become canonical
 * canonical event history remains consistent
-* systems maintain correctness through validation
+* systems maintain correctness through validation, atomic acceptance, storage, authority and replay enforcement
 
 And critically:
 
