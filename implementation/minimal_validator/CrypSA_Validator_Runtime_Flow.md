@@ -18,7 +18,7 @@ Non-authoritative implementation guidance; [specification](../../spec/README.md)
 |---|---|
 | Definitively ineligible bound submission | Machine-readable rejection; no canonical sequence |
 | Unidentifiable or unauthenticated intake | Intake error; no unsafe ledger binding |
-| Storage or dependency failure | Operational error; fail closed |
+| Storage or dependency failure | Operational error; fail closed; resolve uncertain commits before reprocessing |
 | Commit uncertain | Resolve persisted outcome before retry |
 | Commit succeeded, response lost | Authorized identical retry returns original outcome |
 | Projection stale | Rebuild before further acceptance |
@@ -28,7 +28,7 @@ The ledger is operational, not canonical history. Initial retention is universe 
 
 ## Observer reconciliation
 
-Read-only observers are valid. Interactive observers may predict and submit. Apply contiguous records in order, deduplicate identical records, detect conflicts and recover gaps. Correlate outcomes with source_event_id; reassess dependent predictions on rejection. Reconnect resolves pending submissions and restores prefix. Convergence requires reachable trusted authority, eventual delivery and complete compatible dependencies.
+Read-only observers are valid. Interactive observers may predict and submit. Apply contiguous records in order, deduplicate verified identical records, detect conflicts and recover gaps. Correlate outcomes with source_event_id; reassess dependent predictions on rejection. Reconnect resolves pending submissions and restores prefix. Convergence requires reachable trusted authority, eventual delivery and complete compatible dependencies.
 
 ## Isolation and replay
 
