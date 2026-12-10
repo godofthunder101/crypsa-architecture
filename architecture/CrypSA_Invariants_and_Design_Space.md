@@ -87,9 +87,9 @@ If these are not preserved, the system is no longer a CrypSA system.
 
 ## 1. The Validator Defines What Becomes Canonical
 
-* All candidate events must be evaluated by a validator  
+* New bound submissions require validator evaluation; identical bound retries retrieve the original outcome  
 * The validator defines what becomes canonical and enforces validation rules derived from applicable invariants  
-* If accepted, an event becomes canonical and is appended to canonical event history  
+* Atomic acceptance establishes the resolved canonical record, sequence and terminal outcome  
 
 👉 Observers do not define truth  
 
@@ -107,7 +107,7 @@ If these are not preserved, the system is no longer a CrypSA system.
 
 * Derived canonical state is reconstructed from genesis, canonical history and historical dependencies  
 * Derived canonical state is a projection  
-* Derived canonical state may be reconstructed at any time via replay of canonical event history  
+* Derived canonical state can be reconstructed when verified genesis, history and historical dependencies are available  
 
 👉 Derived canonical state is not authoritative  
 
@@ -141,7 +141,7 @@ But:
 
 ## 6. Replay Is a Required Capability
 
-* Systems must be able to reconstruct derived canonical state from canonical event history via replay  
+* Systems must reconstruct derived canonical state from genesis, ordered history and required historical dependencies  
 * Replay is a required capability  
 * Snapshots are optimizations, not truth  
 
@@ -233,8 +233,7 @@ but does not define its depth
 Snapshots may vary in:
 
 * frequency  
-* granularity  
-* storage model  
+* storage model; full snapshots required for the complete initial profile, partial and incremental formats deferred  
 
 Snapshots are:
 
@@ -253,8 +252,7 @@ Systems may choose:
 * logical/domain partitioning  
 * hybrid models  
 
-Validator derives complete dependencies; partitioning cannot bypass global invariants,  
-but not how partitions are implemented  
+Validator derives complete dependencies; partitioning cannot bypass global invariants. Partition implementation remains a design choice; distributed authority is deferred.  
 
 ---
 
