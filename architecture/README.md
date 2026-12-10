@@ -6,7 +6,7 @@ This section explains how CrypSA works as a system.
 
 It focuses on **structure and relationships**, not step-by-step execution.
 
-This folder is part of the **authoritative architecture layer**.
+This folder explains architecture subordinate to normative runtime contracts and approved amendments.
 
 Other documents must not redefine the concepts described here.
 
@@ -34,7 +34,7 @@ If there is any conflict:
 
 ## Core Idea
 
-CrypSA structures multiplayer systems around **validated events as truth**.
+CrypSA structures local and shared universes around atomically accepted canonical consequences.
 
 * actions become **candidate events**
 * the **validator** defines what becomes canonical
@@ -47,12 +47,12 @@ CrypSA structures multiplayer systems around **validated events as truth**.
 
 ## System Flow (High-Level)
 
-At a system level, everything follows this flow:
+An illustrative interactive flow (read-only observers and local-only actions need not submit):
 
-1. Observer simulates locally
+1. Observer optionally simulates locally
 2. Observer proposes a **candidate event**
 3. Validator evaluates the event
-4. If accepted, an event becomes canonical and is appended to canonical event history
+4. Atomic acceptance records resolved consequences, sequence and terminal outcome; safely bound rejection records only an outcome
 5. Observers reconcile to canonical truth
 
 This defines the boundary between:
@@ -66,7 +66,7 @@ This defines the boundary between:
 
 CrypSA is organized into four responsibilities:
 
-* **Truth** → canonical event history and validation
+* **Truth** → immutable genesis, accepted history and historical semantics; validator acceptance authority
 * **Translation** → adapters shaping runtime data
 * **Interpretation** → lenses determining meaning
 * **Experience** → UI and local simulation
@@ -88,7 +88,7 @@ For strict separation of these responsibilities, see:
 CrypSA is event-driven:
 
 * actions → candidate events
-* validation → canonical events (assigned `canonical_sequence`)
+* validation → resolved consequences → atomic acceptance (assigned `canonical_sequence`)
 * canonical events → canonical event history
 
 Canonical event history defines **truth**.
@@ -118,11 +118,11 @@ It is a **role**, not a location.
 Observers:
 
 * reconstruct derived canonical state
-* simulate the world locally
-* respond immediately to input
+* optionally simulate locally
+* may provide immediate provisional feedback
 * reconcile when canonical updates arrive
 
-This provides responsiveness without sacrificing consistency.
+This may improve responsiveness; canonical consistency requires verified ordered reconstruction and reconciliation.
 
 ---
 
@@ -188,10 +188,12 @@ It is:
 ```mermaid
 flowchart LR
 
-A["Canonical Event History"] --> B["Derived Canonical State"]
-B --> C["Adapters"]
-C --> D["Lenses"]
-D --> E["UI / Experience"]
+A["Genesis + history + historical dependencies"] --> B["Derived Canonical State"]
+B --> C["Optional adapters"]
+B --> D["Optional lenses"]
+B --> E["Optional UI / experience"]
+C --> D
+D --> E
 ````
 
 ---
@@ -225,7 +227,7 @@ For other aspects:
 ## Where to Go Next
 
 * `CrypSA_Runtime_Model.md` — authoritative conceptual flow
-* `CrypSA_Architecture_Overview.md` — system overview
+* [System overview](../CrypSA_Overview.md) — conceptual introduction
 * `CrypSA_Boundary_Definitions.md` — responsibility boundaries
 * `../spec/CrypSA_Event_Model.md` — event structure
 * `../spec/CrypSA_Validation_Model.md` — invariant enforcement
