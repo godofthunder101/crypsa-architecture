@@ -62,7 +62,7 @@ This model applies regardless of validator deployment:
 
 ## 🔒 Authority
 
-Documents in this folder are **authoritative for runtime behavior**.
+Normative runtime specifications in this folder are **authoritative for runtime behavior**, subject to the approved amendments. Conformance plans, examples, status registers and navigation are non-normative guidance; their location does not confer authority.
 
 If a conflict exists between:
 
@@ -258,4 +258,4 @@ The `spec/` folder defines the authoritative runtime behavior of CrypSA—how ev
 * [Versioning](CrypSA_Spec_Version.md)
 * [Portability Model](CrypSA_Portability_Model.md)
 
-* [Conformance traceability](conformance/SPEC01J7_Traceability.md)
+* [Conformance planning index](conformance/README.md) — non-normative verification guidance and development gates
