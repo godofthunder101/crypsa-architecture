@@ -16,7 +16,7 @@ The boundary separates local experience from authoritative acceptance. An observ
 
 - Candidate envelope and authenticated principal: identify the attempted action and bind the submission to its authorized actor.
 - Consistent canonical context: derive relevant ownership, identities, resources and dependencies from genesis and accepted history.
-- Historical rule versions and trusted evidence: establish the applicable semantics and any required verified facts.
+- Applicable versioned rules and trusted evidence: establish the validation semantics and any required verified facts.
 
 Schema, identity, authorization, domain rules and mandatory preconditions are checked before resolved consequences and postconditions. Omitting a precondition from a candidate cannot waive a mandatory check. Equivalent inputs include equivalent rules, authority and trusted evidence, not merely equal payloads.
 
