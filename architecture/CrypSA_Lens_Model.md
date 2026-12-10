@@ -46,7 +46,7 @@ For formal responsibility boundaries, see:
 
 CrypSA separates responsibilities into:
 
-* **Truth** → canonical event history and validation
+* **Truth** → immutable genesis, accepted history and historical semantics; validator acceptance authority
 * **Translation** → adapters
 * **Interpretation** → lenses
 * **Experience** → UI and local simulation
@@ -206,9 +206,9 @@ In v0.1, lenses run on the observer side by design.
 
 Observers:
 
-* reconstruct canonical event history
-* simulate locally
-* interpret through lenses
+* consume canonical history and reconstruct derived state where required
+* optionally simulate locally
+* optionally interpret through lenses
 
 A CrypSA observer is:
 
@@ -265,7 +265,7 @@ Lenses can be grouped by purpose:
 
 ### Visibility Lens
 
-Controls what an observer can perceive.
+Selects presentation visibility from already authorized inputs; does not enforce confidentiality.
 
 ### Gameplay Lens
 
@@ -327,7 +327,7 @@ A lens must not:
 
 * validate events
 * enforce invariants
-* write to canonical event history
+* write to canonical event history or mutate canonical projections through exposed references
 
 ---
 
