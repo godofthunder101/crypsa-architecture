@@ -59,7 +59,7 @@ They must never be:
 
 * edited in place
 * reordered after acceptance
-* deleted during normal runtime flow
+* deleted from the required authoritative history
 
 ### Why This Matters
 
@@ -96,7 +96,7 @@ Only the validator may define canonical ordering.
 If an event is accepted:
 
 * it must receive exactly one `canonical_sequence`
-* that sequence must be unique
+* that sequence must be unique within the universe
 * that sequence must never later change
 
 ### Why This Matters
@@ -204,11 +204,11 @@ Rejection must be a true non-canonical outcome.
 
 ## Invariant 9 — Duplicate `event_id` Must Not Produce Multiple Canonical Events
 
-If the validator receives the same candidate `event_id` more than once:
+If the validator receives the same candidate `event_id` within the same universe more than once:
 
 * it must not canonicalize it multiple times
 * it must not assign multiple canonical_sequence values
-* it must return the original terminal outcome only for the same universe, authenticated principal and semantic content; changed content cannot replace it and other principals cannot access it
+* if a terminal outcome exists, it must return that outcome only for the same universe, authenticated principal and semantic content; changed content cannot replace it and other principals cannot access it
 
 ### Why This Matters
 
@@ -284,7 +284,7 @@ Snapshots must not:
 
 ### Why This Matters
 
-Snapshots are optimization artifacts, not truth artifacts. Verify integrity, history membership and derivation correctness separately; discard invalid snapshots and rebuild from valid history.
+Snapshots are optimization artifacts, not truth artifacts. Verify integrity, history membership and derivation correctness separately; discard invalid snapshots and rebuild only if required history and dependencies are valid; otherwise fail closed.
 
 ---
 
@@ -329,7 +329,7 @@ Transport must never:
 
 * define canonical ordering
 * decide truth
-* validate events
+* decide domain eligibility (structural decoding and integrity checks are permitted)
 * mutate canonical event history
 
 ### Why This Matters
