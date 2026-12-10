@@ -29,12 +29,7 @@ If there is any conflict, **the spec takes precedence**.
 
 > The validator is the acceptance authority, regardless of where it runs.
 
-Validation determines:
-
-* whether candidate events are accepted or rejected
-* what becomes part of canonical event history
-* the canonical ordering (`canonical_sequence`)
-* what is considered real within the universe
+Validation determines eligibility and resolved consequences. Atomic acceptance establishes canonical records, contiguous ordering and terminal outcomes; validation alone does not establish canonical truth.
 
 This responsibility does not change based on deployment.
 
@@ -76,7 +71,7 @@ In this model:
 #### Characteristics
 
 * single observer (or isolated environment)
-* no shared canonical event history across multiple observers
+* isolated universe authority; multiple local observers are possible without remote transport
 * validation and simulation occur within the same environment, but remain logically separate
 
 #### Benefits
@@ -140,8 +135,8 @@ In this model:
 
 #### Benefits
 
-* stable canonical authority
-* suitable for large-scale or persistent systems
+* authority independent of individual observers
+* potential suitability for persistent or larger-scale systems, subject to verification
 * clearer separation between observer and truth
 
 #### Tradeoffs
@@ -213,8 +208,8 @@ CrypSA naturally supports a **local-first development model**.
 Because the validator is a role (not a location):
 
 * systems can begin with a local validator
-* offline operation works from the start
-* transitioning to multiplayer does not require architectural changes
+* an isolated locally authoritative universe can operate offline; disconnected observers of a remote universe cannot independently accept shared changes
+* transitioning to multiplayer preserves canonical contracts but requires transport, authorization, recovery and operational design
 
 This enables a powerful development flow:
 
