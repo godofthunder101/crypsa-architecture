@@ -7,7 +7,7 @@ Genesis and historical dependencies establish reconstruction context. Canonical 
 1. Interactive observer proposes intent; local-only actions need no canonical submission.
 2. Authenticate and bind submission; resolve retries.
 3. Validate consistent context and resolve consequences.
-4. Atomically commit event, sequence and outcome, or record rejection without event. Operational failure is distinct.
+4. Atomically commit event, sequence and outcome, or record a safely bound terminal rejection without event. Operational failure is distinct.
 5. Update or rebuild projection; deliver outcome and committed records independently.
 6. Observers apply contiguous ordered history, recover gaps and reconcile predictions where applicable.
 
@@ -23,9 +23,10 @@ flowchart TD
     B -->|No| L["Local experience"]
     B -->|Yes| C["Candidate intent"]
     C --> D["Authenticate and resolve retries"]
-    D --> E["Validate consistent context"]
+    D -->|New bound submission| E["Validate consistent context"]
+    D -->|Existing bound outcome| O
     E -->|Eligible| F["Atomic acceptance"]
-    E -->|Definitive rejection| R["Record rejection outcome"]
+    E -->|Safely bound terminal rejection| R["Record rejection outcome"]
     E -->|Operational failure| U["Operational failure handling"]
     F --> G["Committed canonical history"]
     F --> O["Submission outcome"]
