@@ -44,7 +44,7 @@ The validator acts as:
 * a canonical event recorder  
 * an assigner of canonical ordering (`canonical_sequence`), where if accepted, an event becomes canonical and is appended to canonical event history  
 
-Observers simulate the world locally.  
+Observers may simulate locally; authoritative simulation may supply required trusted evidence.  
 The validator ensures all accepted events are valid.
 
 For formal responsibility boundaries, see:
@@ -78,7 +78,7 @@ A **server** is deployment infrastructure. It may host a validator or other serv
 
 CrypSA separates responsibilities into:
 
-* **Truth** → canonical events and validation  
+* **Truth** → immutable genesis, accepted history and historical semantics; validator acceptance authority  
 * **Translation** → adapters  
 * **Interpretation** → lenses  
 * **Experience** → UI and local simulation  
@@ -108,11 +108,11 @@ Instead of computing the entire world, the validator:
 1. receives candidate events  
 2. validates them  
 3. resolves consequences under consistent context
-4. atomically commits event, sequence and terminal outcome, or records rejection without an event  
+4. atomically commits event, sequence and terminal outcome, or records a safely bound terminal rejection without an event  
 
 This defines the minimal validator loop.
 
-All candidate events cross the invariant boundary, where they become canonical or are rejected.
+New bound submissions cross the invariant boundary; identical bound retries return existing outcomes. Pending, unbindable and operational failures are distinct from terminal rejection.
 
 The invariant boundary is defined in:
 
@@ -180,7 +180,7 @@ Canonical event history is the source of truth.
 
 ## Canonical Data Model
 
-The validator’s persistent data consists of:
+The validator's logical data responsibilities include (persistence depends on the declared profile):
 
 * object identities  
 * genome definitions  
@@ -208,8 +208,8 @@ The minimal validator loop is:
 
 1. receive candidate event  
 2. authenticate and bind principal and semantic content
-3. validate consistent context and resolve consequences
-4. atomically commit acceptance or record rejection; operational failure is distinct
+3. resolve bound retries; for new submissions validate consistent context and resolve consequences
+4. atomically commit acceptance or record safely bound terminal rejection; operational failure is distinct
 5. update or rebuild derived projection  
 6. make canonical events available to observers  
 
@@ -259,7 +259,7 @@ Production systems may include:
 * telemetry  
 * behavior analysis  
 
-These are optional and do not define the core model.
+Supplemental analytics, monitoring, caching and indexing are product-dependent. Bounded intake and mandatory security checks are required; verified full snapshots are required for the complete initial profile.
 
 ---
 
@@ -280,11 +280,11 @@ At minimum, a CrypSA validator must:
 
 | Responsibility           | Observer | Validator    |
 | ------------------------ | -------- | ------------ |
-| Canonical reconstruction | Yes      | Not required |
+| Canonical reconstruction | For canonical projection | Consistent canonical context required |
 | Local simulation         | Optional      | Not required |
 | Translation (adapters)   | Optional      | Not required |
 | Interpretation (lenses)  | Optional      | Not required |
-| Event proposal           | Optional      | No           |
+| Event proposal           | Optional      | Authorized internal sources subject to contract |
 | Event validation         | No       | Yes          |
 | Invariant enforcement    | No       | Yes          |
 | Canonical recording      | No       | Yes          |
@@ -332,6 +332,6 @@ Observers simulate and interpret the world locally.
 
 ## Key Idea
 
-The CrypSA validator is not a simulation engine.
+The CrypSA validator is an acceptance role, not necessarily a simulation engine; authoritative simulation may support it.
 
 It is a **canonical event acceptance system** that determines what is allowed to become real.
