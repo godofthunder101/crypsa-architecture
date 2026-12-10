@@ -53,7 +53,7 @@ For formal responsibility boundaries, see:
 
 CrypSA separates responsibilities into four layers:
 
-* **Truth** → canonical event history and validation
+* **Truth** → immutable genesis, accepted history and historical semantics; validator acceptance authority
 * **Translation** → adapters
 * **Interpretation** → lenses
 * **Experience** → UI and local simulation
@@ -105,7 +105,7 @@ Adapters are:
 Adapters must never:
 
 * define or alter truth
-* perform validation or enforce rules
+* decide domain eligibility or enforce canonical acceptance rules; structural decoding and format checks are permitted
 * execute gameplay or domain logic
 * act as controllers or coordinators
 * interpret meaning (this is the role of lenses)
@@ -177,7 +177,7 @@ Adapters should follow these rules:
   Structural transformation logic is allowed
 
 * **No mutation of source data**
-  They do not change canonical or runtime state
+  They do not change canonical or runtime state, directly or through mutable aliases exposed to consumers
 
 * **Single responsibility**
   Each adapter serves one transformation purpose
