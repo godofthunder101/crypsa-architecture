@@ -14,7 +14,7 @@ Equivalent candidate, consistent canonical context, versioned rules, verified au
 3. Obtain consistent canonical context.
 4. Validate identity roles (existing, new, historical, definition), authorization, explicit preconditions and mandatory invariants/rules.
 5. Resolve consequences and check postconditions.
-6. Atomically commit acceptance or terminal rejection under the consistency contract.
+6. Atomically commit acceptance or safely bound terminal rejection under the consistency contract; operational and intake failures are not terminal rejections.
 7. Deliver outcome; distribute accepted records after commit.
 
 These are logical stages, not required physical modules. Recheck submission binding and canonical dependencies inside the acceptance boundary. Validation MUST NOT mutate canonical history before commit. Mandatory checks cannot be disabled by omitted observer assumptions. Architectural invariants also require storage, replay and ownership enforcement.
@@ -22,7 +22,7 @@ These are logical stages, not required physical modules. Recheck submission bind
 ## Outcomes
 Accepted is terminal only after commit. Rejected is terminal for safely identifiable, authenticated and semantically bindable submissions that fail requirements. Pending/unknown is nonterminal. Malformed unidentifiable intake, authentication failures and operational failures are separate; timeout is not rejection. Missing required rules or corrupt context fail closed operationally. Uncertain commits MUST be resolved before reprocessing.
 
-Definitive rejection MUST carry a machine-readable code; human explanation MAY be disclosure-filtered.
+Definitive rejection MUST carry a machine-readable code; a human explanation MAY be provided and MUST respect disclosure restrictions.
 
 | Code | Meaning |
 |---|---|
