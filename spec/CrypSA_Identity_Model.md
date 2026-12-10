@@ -8,7 +8,7 @@ Universe, object, genome, submission, canonical record, actor and authenticated 
 ## Minting and lifecycle
 An object exists only after an accepted canonical record establishes its identity, immutable genome reference and resolved initial state. A domain event MAY combine minting, placement and resource debit atomically; no separate mint record is required. Observer-proposed object IDs are the initial profile; uniqueness MUST be checked through atomic acceptance. Future validator allocation must record the resolved ID, never regenerate it during replay.
 
-Nonexistent → canonically created → active → canonically destroyed. Destruction preserves historical identity and a derived tombstone. Destroyed IDs MUST NOT be reused or ordinarily modified. Archival storage is not destruction.
+Nonexistent → canonically created → active → canonically destroyed. Destruction preserves historical identity and a derived tombstone. Destroyed IDs MUST NOT be reused. Destroyed objects MUST NOT be targets of ordinary mutation; historical references remain resolvable without restoring active identity. Archival storage is not destruction.
 
 ## Reference roles
 Existing mutable targets must exist and be eligible; new identities must never have been used; historical references may resolve destroyed identities; genome references must resolve immutable definitions. Authorization is independently required. The identity registry, including tombstones, is a reconstructable projection, not authority.
