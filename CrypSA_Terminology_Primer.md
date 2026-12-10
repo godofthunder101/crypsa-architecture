@@ -4,7 +4,7 @@ This primer defines shared vocabulary subordinate to [runtime specifications](sp
 
 ## Mental model
 
-Truth: canonical history and acceptance. Translation: adapters. Interpretation: lenses. Experience: observer interaction and presentation. These are logical responsibilities, not mandatory physical modules.
+Truth: immutable genesis, accepted history and historical semantics; validator acceptance authority. Translation: adapters. Interpretation: lenses. Experience: observer interaction and presentation. These are logical responsibilities, not mandatory physical modules.
 
 ## Core terms
 
@@ -17,7 +17,7 @@ Truth: canonical history and acceptance. Translation: adapters. Interpretation: 
 | Local validator | Validator deployed within observer environment; same authority boundary |
 | Remote validator | Validator deployed separately; same canonical contract |
 | Invariant boundary | Mandatory boundary between proposed changes and canonical acceptance |
-| Invariant | Condition required of canonical reality |
+| Invariant | Condition required within its declared scope, including acceptance, storage, authority and reconstruction |
 | Validation rule | Executable constraint check |
 | Validation | Evaluation of candidate eligibility and resolved consequences; not acceptance |
 | Acceptance | Atomic establishment of canonical record and terminal outcome |
@@ -63,7 +63,7 @@ Use local validator for development or an authorized local universe, not as perm
 
 A candidate event expresses an attempted action. For example, claiming an unowned tile is intent. An invariant might prohibit two owners of an exclusive tile; a validation rule checks the applicable constraint against consistent context. Successful checks alone are not acceptance. Atomic acceptance establishes the resolved canonical record, its sequence and terminal outcome.
 
-A rejection does not consume a canonical sequence. A pending or uncertain outcome is not a definitive rejection. A retry of the same bound submission resolves its original outcome rather than applying its consequences twice.
+A rejection does not consume a canonical sequence. A pending or uncertain outcome is not a definitive rejection. A retry of the same authenticated principal and semantically identical bound submission retrieves its original terminal outcome if committed rather than applying its consequences twice.
 
 ## History, replay and state
 
