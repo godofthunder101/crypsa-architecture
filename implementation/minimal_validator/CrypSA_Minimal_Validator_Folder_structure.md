@@ -74,6 +74,8 @@ minimal-validator/
 │   │   ├── invariant-validation.ts
 │   │   ├── rule-validation.ts
 │   │   └── conflict-scope-resolver.ts
+│   ├── genesis/                  # immutable context and historical dependencies
+│   ├── acceptance/              # shared atomic transaction and outcome ledger
 │   ├── history/
 │   │   ├── canonical-event-history.ts
 │   │   ├── sequence-generator.ts
@@ -126,7 +128,7 @@ Responsible for:
 
 * loading config
 * starting the validator runtime
-* starting transport
+* starting transport only when the stage supports it
 * wiring components together
 
 This file should stay thin.
@@ -260,7 +262,7 @@ These files implement the validator’s decision process.
 
 Main validation orchestrator.
 
-Responsible for calling, in order:
+Illustrative checks (exact precedence deferred to SPEC02):
 
 * schema validation
 * identity validation
@@ -268,7 +270,7 @@ Responsible for calling, in order:
 * invariant validation
 * rule validation
 
-This should return a clear accept/reject result.
+Return eligibility and resolved consequences or a classified failure; only atomic commit establishes terminal acceptance.
 
 ---
 
@@ -338,7 +340,7 @@ Typically responsible for:
 
 * identifying affected conflict scope
 * locking or isolating validation context
-* ensuring atomicity within the scope
+* ensuring atomicity across complete validator-derived dependencies, including global invariants
 
 This is one of the most important files in the runtime.
 
@@ -400,7 +402,7 @@ This is:
 * queryable
 * non-authoritative
 
-It must always remain reconstructable from canonical event history.
+It must remain reconstructable from immutable genesis, ordered history and required historical dependencies.
 
 ---
 
@@ -464,7 +466,7 @@ Responsible for:
 * replaying only an event tail
 * supporting reconnect and snapshot usage
 
-Useful for partial replay.
+Tail replay requires a verified starting boundary and contiguous tail; scoped replay is deferred.
 
 ---
 
@@ -610,12 +612,12 @@ data/
 └── snapshots/
 ```
 
-Use this for local persistence in v0.1.
+Illustrative artifact paths only, not a persistence design. DEV01 is volatile; DEV03 requires atomic durable event, sequence and outcome storage.
 
 Examples:
 
-* append-only canonical event file
-* latest snapshot file
+* exported canonical history for inspection
+* verified snapshot artifact (DEV05); neither export alone establishes durable acceptance
 
 Keep it simple.
 
@@ -666,7 +668,7 @@ Prove:
 
 ## Example Build Order
 
-If you want to implement this incrementally, one possible sequence is:
+The following is an illustrative component list, not a milestone order. Follow the approved DEV01–DEV08 gates; establish genesis, principal binding, outcome ledger and atomic acceptance together in DEV01, durability in DEV03, transport in DEV04 and snapshots in DEV05.
 
 1. `candidate-event-types.ts`
 2. `canonical-event-types.ts`
