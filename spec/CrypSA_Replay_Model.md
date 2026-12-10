@@ -16,7 +16,7 @@ Application MUST be deterministic and free of external side effects. No implicit
 Incremental application MUST equal full replay at the same history boundary. Normalized canonical state exports enable independent semantic comparison; digests are comparison aids, not proof of correct interpretation. Scoped replay is deferred; any future scoped reconstruction MUST equal the corresponding projection of full replay, including dependency closure.
 
 ## Recovery and verification
-Invalid snapshots are discarded; reconstruct from valid history. Missing required history or dependencies blocks reconstruction. Test repeated replay, incremental equivalence, malformed sequences, missing definitions, unsupported semantics, historical rule changes, numeric bounds, locale independence, no external effects and independent implementations. See [Snapshot Model](CrypSA_Snapshot_Model.md) and [Versioning](CrypSA_Spec_Version.md).
+Invalid snapshots are discarded; reconstruct from valid history and required historical dependencies when available. Otherwise fail closed. Missing required history or dependencies blocks reconstruction. Test repeated replay, incremental equivalence, malformed sequences, missing definitions, unsupported semantics, historical rule changes, numeric bounds, locale independence, no external effects and independent implementations. See [Snapshot Model](CrypSA_Snapshot_Model.md) and [Versioning](CrypSA_Spec_Version.md).
 
 ## Explanatory reconstruction walkthrough (non-normative)
 
