@@ -32,7 +32,7 @@ The CrypSA documentation is structured as:
 If there is any conflict:
 
 * spec takes precedence over architecture
-* architecture takes precedence over this document
+* this document is architectural guidance; normative specifications resolve conflicts
 
 ---
 
@@ -106,7 +106,7 @@ An **observer**:
 
 An observer:
 
-* is responsive and immediate
+* may provide responsive local experience
 * may diverge temporarily from canonical truth
 
 An observer does not:
@@ -153,7 +153,7 @@ Canonical state is:
 
 * derived from genesis, canonical history and historical dependencies
 * non-authoritative as an independent record
-* consistent across observers
+* equivalent at the same verified history boundary with compatible semantics
 * reconstructable via replay
 
 Canonical state:
@@ -176,7 +176,7 @@ Local state is:
 Local state:
 
 * may temporarily differ from canonical outcomes
-* must reconcile when canonical events are received
+* predictions affecting canonical interactions must reconcile with ordered consequences and correlated outcomes
 
 ---
 
@@ -213,9 +213,9 @@ At this boundary:
 
 Simulation:
 
-* occurs locally in observers
-* produces immediate results
-* is not authoritative
+* may occur locally in observers or in authoritative simulation services
+* may provide immediate provisional results
+* observer-local claims alone are not authoritative evidence
 
 ---
 
@@ -254,4 +254,4 @@ They allow CrypSA to maintain:
 
 # One Sentence Summary
 
-CrypSA enforces strict boundaries between data shaping, interpretation, simulation, and validation so that only validated events become canonical, while observers remain responsive and locally predictive.
+CrypSA enforces strict boundaries between data shaping, interpretation, simulation, and validation so that only atomically accepted consequences become canonical, while observers remain responsive and locally predictive.
