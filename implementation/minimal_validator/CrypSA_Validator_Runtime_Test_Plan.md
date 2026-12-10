@@ -81,9 +81,9 @@ And canonical event is created
 ### Test: Invalid Event Is Rejected
 
 ```text
-Given invalid candidate event
+Given a safely bound, definitively ineligible candidate event
 When submitted
-Then result = rejected
+Then result = terminal rejection with expected machine-readable code
 And no canonical event is created
 ```
 
@@ -114,7 +114,7 @@ Submit event A → accepted
 Submit event B → accepted
 
 Expect:
-history = [A, B]
+history = original bootstrap prefix + resolved records for A and B
 ```
 
 ---
@@ -185,11 +185,11 @@ Ensure duplicate event_ids do not create duplicate canonical events.
 ### Test: Duplicate Event Submission
 
 ```text
-Submit event X
-Submit event X again
+Submit authorized event X
+Retry X with same universe, principal and semantic content
 
 Expect:
-only one canonical event exists
+exactly one additional canonical record exists
 result is identical both times
 ```
 
@@ -319,8 +319,8 @@ Ensure incompatible consequences cannot both commit; compatible same-scope actio
 ### Test: Competing Events
 
 ```text
-Event A targets tile_1
-Event B targets tile_1
+Authorized actor A claims initially unowned exclusive tile_1
+Authorized actor B claims the same tile_1
 
 Submit both
 
@@ -350,7 +350,7 @@ Ensure ordering is not dependent on delivery.
 
 ---
 
-### Test: Out-of-Order Submission
+### Test: Out-of-Order Canonical Delivery
 
 ```text
 Deliver committed records N+1 then N to an observer
@@ -512,4 +512,4 @@ The [traceability register](../../spec/conformance/SPEC01J7_Traceability.md) gov
 | DEV07 | Lifetime identity uniqueness, tombstones, immutable nested genome definitions, unsupported historical semantics |
 | DEV08 | Independent implementation equivalence, package dependency integrity, reconstruction versus authorized continuation |
 
-Each executable case must record requirement/scenario IDs, pinned spec and implementation, environment, fixture digest, independently specified expected result, actual result and PASS/FAIL/BLOCKED. Preserve failure evidence. Compare normalized semantic state, not memory layout. Rejection tests must assert the intended reason and unchanged history, not merely a nonzero exit. Fault injection must be isolated from production authority. A documentation gate pass is not runtime conformance.
+Each executable case must record requirement/scenario IDs, pinned spec and implementation, environment, fixture digest, independently specified expected result, actual result and PASS/FAIL/BLOCKED/NOT RUN/NOT APPLICABLE, with justified applicability. Preserve failure evidence. Compare normalized semantic state, not memory layout. Rejection tests must assert the intended reason and unchanged history, not merely a nonzero exit. Fault injection must be isolated from production authority. A documentation gate pass is not runtime conformance.
