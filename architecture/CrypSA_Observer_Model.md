@@ -3,7 +3,7 @@
 Architecture explains logical responsibilities; [runtime spec](../spec/CrypSA_Runtime_Spec_v0.1.md) governs behavior.
 
 ## Capabilities
-Observers consume canonical reality. Read-only historical viewers are valid observers. Simulation, candidate submission, prediction, adapters, lenses and presentation are optional according to product needs. A headless AI and graphical human interface may use equivalent canonical submission constraints without identical experiences.
+Observers consume canonical reality. Read-only historical viewers are valid observers. Simulation, candidate submission, prediction, adapters, lenses and presentation are optional according to product needs. A headless AI and graphical human interface must obey equivalent canonical submission constraints when submitting under equivalent authorized principals without identical experiences.
 
 ## Responsibilities
 Truth: immutable genesis, canonical history and acceptance authority. Translation: adapters reshape data. Interpretation: lenses assign meaning. Experience: local simulation and interaction. These are logical boundaries, not required physical modules.
@@ -44,7 +44,7 @@ An interactive observer may predict a tile claim and dependent construction. If 
 
 ## Synchronization and recovery
 
-Polling, broadcast or event streams can deliver accepted records. A verified snapshot may accelerate reconstruction. The observer applies a contiguous sequence, ignores equivalent duplicate delivery, detects gaps or conflicts and recovers the required prefix before advancing. Outcome responses and canonical delivery are independent; correlate them by submission identity rather than arrival order.
+Polling, broadcast or event streams can deliver accepted records. A verified snapshot may accelerate reconstruction. The observer applies a contiguous sequence, ignores verified identical duplicate delivery, detects gaps or conflicts and recovers the required prefix before advancing. Outcome responses and canonical delivery are independent; correlate them by submission identity rather than arrival order.
 
 During disconnection, local experience may continue and intent may remain pending. Shared canonical evolution requires the authorized validator. On reconnect, recover history and resolve pending outcomes before treating speculative consequences as accepted. A read-only viewer can recover without maintaining a submission queue.
 
